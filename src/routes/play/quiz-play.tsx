@@ -230,7 +230,7 @@ export function QuizPlay({
           />
         }
       />
-      <PlayStatus slug={slug} view={game} />
+      <PlayStatus slug={slug} view={game} quiet={questions.length === 0} />
       <Alert id="notice" variant="warn" role="status" className="mb-4">
         {questions.length === 0 ? FAILURES.not_enough_entries.text : error}
       </Alert>

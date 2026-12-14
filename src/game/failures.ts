@@ -47,7 +47,7 @@ export const FAILURES = {
   too_few_entries: failure(409, "Add an entry before submitting."),
   not_enough_entries: failure(
     409,
-    "This game cannot be played yet: it needs an entry to pick a daily answer. Use the Edit link to add entries.",
+    "This game cannot be played yet: it needs an entry.",
   ),
   incomplete_entries: failure(
     409,

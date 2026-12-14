@@ -88,22 +88,8 @@ const fieldsOf = (d: Details): Fields => ({
   blurTries: d.blurTries,
 });
 
-function Head({ slug, name }: { slug: string; name: string }) {
-  return (
-    <PageHead
-      titleId="edit-title"
-      title={name}
-      actions={
-        <Link
-          id="view-link"
-          className={buttonVariants({ variant: "outline", size: "sm" })}
-          to={`/g/${encodeURIComponent(slug)}`}
-        >
-          View game
-        </Link>
-      }
-    />
-  );
+function Head({ name }: { name: string }) {
+  return <PageHead titleId="edit-title" title={name} />;
 }
 
 function Editor({
@@ -180,11 +166,11 @@ function Editor({
 
   return (
     <>
-      <Head slug={saved.slug} name={saved.name} />
       {dialog}
-      <div id="editor" className="space-y-6">
+      <div id="editor" className="space-y-4">
         <StatusBar
           base={base}
+          name={saved.name}
           details={details}
           onDetails={setDetails}
           onReviewed={refreshStatus}
@@ -364,7 +350,7 @@ function EditGame({ slug }: { slug: string }) {
 
   return (
     <div className="mx-auto max-w-4xl">
-      {loaded.kind !== "ready" && <Head slug={slug} name="Edit game" />}
+      {loaded.kind !== "ready" && <Head name="Edit game" />}
       {loaded.kind === "loading" && (
         <EmptyState id="loading-state">Loading…</EmptyState>
       )}

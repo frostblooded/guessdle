@@ -24,23 +24,23 @@ export function statusNotice(
   const incomplete = d.incompleteCount ?? 0;
   const paused =
     incomplete > 0
-      ? ` Paused: ${incomplete} ${incomplete === 1 ? "entry is" : "entries are"} missing values, so nobody can play until they are filled in.`
+      ? ` Paused: ${incomplete} ${incomplete === 1 ? "entry is" : "entries are"} missing values.`
       : "";
   const needs =
     (missing > 0
       ? d.kind === "quiz"
-        ? " It needs a question before anyone can play it."
-        : ` It needs ${missing} more ${missing === 1 ? "entry" : "entries"} before anyone can play it.`
+        ? " It needs a question to be playable."
+        : ` It needs ${missing} more ${missing === 1 ? "entry" : "entries"} to be playable.`
       : "") + paused;
   switch (d.status) {
     case "draft":
-      return `Draft: only you and admins can see this game.${needs}`;
+      return `Draft: only you and admins see it.${needs}`;
     case "pending":
-      return `Pending: waiting for an admin to review it.${needs}`;
+      return `Pending review.${needs}`;
     case "approved":
       return paused.trim();
     case "rejected":
-      return `Rejected${d.rejectReason ? `: ${d.rejectReason}` : ""}. Edit the game to send it back to pending.${needs}`;
+      return `Rejected${d.rejectReason ? `: ${d.rejectReason}` : ""}. Edit it to resubmit.${needs}`;
   }
 }
 
