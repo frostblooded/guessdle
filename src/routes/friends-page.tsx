@@ -137,15 +137,21 @@ export function FriendsPage() {
           >
             <div className="grid gap-1.5">
               <Label htmlFor="friend-query">Username or email</Label>
-              <Input
-                id="friend-query"
-                required
-                autoComplete="off"
-                maxLength={254}
-                value={query}
-                aria-describedby="friend-query-help"
-                onChange={(event) => setQuery(event.target.value)}
-              />
+              <div className="flex gap-2">
+                <Input
+                  id="friend-query"
+                  className="min-w-0 flex-1"
+                  required
+                  autoComplete="off"
+                  maxLength={254}
+                  value={query}
+                  aria-describedby="friend-query-help"
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+                <Button id="friend-send" type="submit" disabled={busy}>
+                  Send
+                </Button>
+              </div>
               <p
                 id="friend-query-help"
                 className="text-xs text-muted-foreground"
@@ -162,14 +168,6 @@ export function FriendsPage() {
                 {message.text}
               </Alert>
             )}
-            <Button
-              id="friend-send"
-              type="submit"
-              disabled={busy}
-              className="justify-self-start"
-            >
-              Send request
-            </Button>
           </form>
         </Section>
         {list.isError && (

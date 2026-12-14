@@ -19,7 +19,7 @@ import { loadGame } from "../play/load-game.ts";
 import { setToken } from "./tokens.ts";
 
 export const LEDE =
-  "Everyone guesses the same secret entry on their own phone. Fewest guesses wins the round.";
+  "Same secret, everyone on their own phone. Fewest guesses wins.";
 
 export function PartyHead({
   title,
@@ -90,18 +90,22 @@ export function CodeForm({ error: initial = "" }: { error?: string }) {
         }}
       >
         <Label htmlFor="code-input">Party code</Label>
-        <Input
-          id="code-input"
-          className="h-11 text-lg tracking-[0.3em] uppercase"
-          maxLength={CODE_LENGTH}
-          autoComplete="off"
-          autoCapitalize="characters"
-          spellCheck={false}
-          placeholder="ABCD"
-          value={code}
-          onChange={(event) => setCode(event.target.value)}
-        />
-        <Button type="submit">Find party</Button>
+        <div className="flex gap-2">
+          <Input
+            id="code-input"
+            className="h-11 min-w-0 flex-1 text-lg tracking-[0.3em] uppercase"
+            maxLength={CODE_LENGTH}
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            placeholder="ABCD"
+            value={code}
+            onChange={(event) => setCode(event.target.value)}
+          />
+          <Button type="submit" size="lg">
+            Join
+          </Button>
+        </div>
       </PartyForm>
     </>
   );
@@ -158,7 +162,7 @@ export function HostForm({ slug }: { slug: string }) {
         title={game ? `Host a ${game} party` : "Party"}
         lede={
           game
-            ? "You play too. Friends join from their phones with the code or QR you get next."
+            ? "You play too. Friends join with the code or QR you get next."
             : LEDE
         }
         error={error || loadError}

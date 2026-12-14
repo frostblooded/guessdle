@@ -58,7 +58,7 @@ export function HowToPlayPage() {
     <div className="mx-auto max-w-3xl">
       <PageHead
         title="How to play"
-        lede="Never played a guessing game like this? Pick a kind of game and try a practice round with real pets. Each takes a minute."
+        lede="Pick a kind of game and try a one-minute practice round."
       />
       {tutorial.isError && (
         <Alert id="practice-error" variant="error" className="mb-4">

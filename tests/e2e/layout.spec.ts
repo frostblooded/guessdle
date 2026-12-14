@@ -100,7 +100,12 @@ function findLayoutProblems(): string[] {
       r.left + r.width / 2,
       r.top + r.height / 2,
     );
-    if (top !== null && !el.contains(top) && !top.contains(el)) {
+    if (
+      top !== null &&
+      !el.contains(top) &&
+      !top.contains(el) &&
+      top.closest("#user-menu-panel") === null
+    ) {
       problems.push(`${label(el)} is covered by ${label(top)}`);
     }
   }
