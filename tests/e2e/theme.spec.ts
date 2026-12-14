@@ -220,19 +220,42 @@ test("the theme choice carries over to other pages", async ({ page }) => {
   expect(await background(page)).not.toBe(LIGHT_BG);
 });
 
-test("the header fits a phone: theme and account controls beside the brand, nav below", async ({
+test("the header fits a phone in one row: brand, help, theme and account", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 360, height: 640 });
+  await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
+  await expect(page.locator(".nav")).toBeHidden();
   const brand = (await page.locator(".brand").boundingBox())!;
+  const help = (await page.locator("#help-link").boundingBox())!;
   const theme = (await themeButton(page).boundingBox())!;
   const signIn = (await page.locator("#signin-link").boundingBox())!;
-  const nav = (await page.locator(".nav").boundingBox())!;
-  expect(brand.x + brand.width).toBeLessThanOrEqual(theme.x);
+  const header = (await page.locator(".site-header").boundingBox())!;
+  expect(brand.x + brand.width).toBeLessThanOrEqual(help.x);
+  expect(help.x + help.width).toBeLessThanOrEqual(theme.x);
   expect(theme.x + theme.width).toBeLessThanOrEqual(signIn.x);
-  expect(signIn.x + signIn.width).toBeLessThanOrEqual(360);
-  expect(nav.y).toBeGreaterThanOrEqual(brand.y + brand.height - 1);
+  expect(signIn.x + signIn.width).toBeLessThanOrEqual(304);
+  expect(header.height).toBeLessThanOrEqual(57);
+  await page.locator("#help-link").click();
+  await expect(page).toHaveURL(/\/how-to-play$/);
+});
+
+test("a signed-in phone header keeps one row with an avatar-only account button", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.request.post("/api/test/login", {
+    data: { email: "a.long.name.for.the.header@example.test" },
+  });
+  await page.goto("/");
+  const account = page.locator("#user-menu-button");
+  await expect(account).toHaveAccessibleName(/a\.long\.name\.for\.the\.header/);
+  await expect(page.locator("#account-name")).toBeHidden();
+  const theme = (await themeButton(page).boundingBox())!;
+  const box = (await account.boundingBox())!;
+  expect(theme.x + theme.width).toBeLessThanOrEqual(box.x);
+  expect(box.x + box.width).toBeLessThanOrEqual(304);
+  expect(Math.abs(box.y - theme.y)).toBeLessThanOrEqual(2);
 });
 
 test("the site uses the self-hosted typewriter font", async ({ page }) => {

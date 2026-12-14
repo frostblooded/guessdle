@@ -41,7 +41,7 @@ function UserMenu({ user }: { user: AccountUser }) {
         type="button"
         className={cn(
           buttonVariants({ variant: "outline", size: "sm" }),
-          "w-full max-w-48 gap-2 pl-1.5",
+          "max-w-48 min-w-0 gap-2 px-1.5 max-sm:size-9 max-sm:justify-center max-sm:p-0 sm:pr-3",
         )}
         aria-expanded={open}
         aria-controls="user-menu-panel"
@@ -61,7 +61,10 @@ function UserMenu({ user }: { user: AccountUser }) {
             />
           )}
         </span>
-        <span id="account-name" className="user-name truncate">
+        <span
+          id="account-name"
+          className="user-name hidden min-w-0 truncate sm:block"
+        >
           {user.name}
         </span>
       </button>

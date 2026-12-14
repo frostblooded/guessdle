@@ -4,7 +4,7 @@ Every user-facing feature, by page, with the names to use for it (terms from `GL
 
 ## Every page
 
-- **Header**: brand link to the gallery, Main nav (Games, How to play), Theme button, Sign in link or Account menu (Admin link for admins, Friends badge, Sign out). Code: `src/components/layout.tsx`, `src/components/account-area.tsx`, `src/components/theme-button.tsx`. Tests: `tests/e2e/navigation.spec.ts`, `tests/e2e/account.spec.ts`, `tests/e2e/theme.spec.ts`, `tests/ui/account-area.test.tsx`, `tests/ui/theme-button.test.tsx`.
+- **Header**: brand link to the gallery, Main nav (Games, How to play; on phones below 768px it folds into one row: a ? Help icon link replaces the nav and the Account menu button shows only the avatar), Theme button, Sign in link or Account menu (Admin link for admins, Friends badge, Sign out). Code: `src/components/layout.tsx`, `src/components/account-area.tsx`, `src/components/theme-button.tsx`. Tests: `tests/e2e/navigation.spec.ts`, `tests/e2e/account.spec.ts`, `tests/e2e/theme.spec.ts`, `tests/ui/account-area.test.tsx`, `tests/ui/theme-button.test.tsx`.
 - **Maintenance page**: shown to everyone but admins while Maintenance mode is on. Code: `src/routes/maintenance-page.tsx`. Tests: `tests/integration/maintenance.test.ts`.
 - **Not found**: any unknown path, an unknown game or a hidden game. Code: `src/routes/not-found-page.tsx`. Tests: `tests/e2e/gallery.spec.ts`, `tests/e2e/server.spec.ts`.
 - **Layout on phones**: every page fits a 320px phone without sideways scrolling. Tests: `tests/e2e/mobile-pages.spec.ts`, `tests/e2e/layout.spec.ts`.
