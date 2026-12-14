@@ -30,7 +30,7 @@ export function MaintenancePanel() {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-bold">Maintenance</h2>
+      <h2 className="text-heading font-bold uppercase">Maintenance</h2>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 space-y-1">
           <label htmlFor="maintenance-switch" className="font-bold">

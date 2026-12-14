@@ -111,7 +111,7 @@ export function SettingsPage() {
         aria-labelledby="mail-heading"
         className="rounded-lg border bg-card p-4 sm:p-6"
       >
-        <h2 id="mail-heading" className="text-lg font-bold">
+        <h2 id="mail-heading" className="mb-1 text-heading font-bold uppercase">
           Email notifications
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -152,7 +152,10 @@ export function SettingsPage() {
           aria-labelledby="friend-mail-heading"
           className="mt-6 rounded-lg border bg-card p-4 sm:p-6"
         >
-          <h2 id="friend-mail-heading" className="text-lg font-bold">
+          <h2
+            id="friend-mail-heading"
+            className="mb-1 text-heading font-bold uppercase"
+          >
             Friends
           </h2>
           <ul className="divide-y">

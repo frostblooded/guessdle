@@ -200,7 +200,7 @@ export function QuestionsPanel({
           className="max-w-lg"
           aria-describedby={undefined}
         >
-          <DialogTitle className="pr-8 text-xl">
+          <DialogTitle className="pr-8">
             {draft.editing ? "Edit question" : "New question"}
           </DialogTitle>
           <form

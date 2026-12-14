@@ -13,7 +13,9 @@ export function NotFoundPage() {
       >
         404
       </p>
-      <h1 className="text-2xl font-bold tracking-tight">404: page not found</h1>
+      <h1 className="text-page-title font-bold uppercase">
+        404: page not found
+      </h1>
       <p className="lede text-muted-foreground">
         There is nothing at this address.
       </p>

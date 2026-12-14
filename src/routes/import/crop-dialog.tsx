@@ -74,9 +74,7 @@ export function CropDialog({
         className="max-w-xl shadow-float"
         dim={false}
       >
-        <DialogTitle className="pr-8 text-xl">
-          Edit picture of {name}
-        </DialogTitle>
+        <DialogTitle className="pr-8">Edit picture of {name}</DialogTitle>
         <DialogDescription className="text-sm text-muted-foreground">
           Drag the square to move it and its corner to resize it. Only this
           square is imported, as the entry's photo.

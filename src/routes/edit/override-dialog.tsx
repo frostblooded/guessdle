@@ -61,7 +61,7 @@ export function OverrideDialog({
     >
       <DialogContent id="override-form" className="max-w-lg">
         <form className="grid min-h-0 gap-4" onSubmit={submit}>
-          <DialogTitle id="override-title" className="pr-8 text-xl">
+          <DialogTitle id="override-title" className="pr-8">
             Override {date}
           </DialogTitle>
           <DialogDescription id="override-warning">

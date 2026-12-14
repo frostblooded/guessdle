@@ -24,10 +24,7 @@ export function PageHead({
       <div className={cn("min-w-0 space-y-2", !centered && "flex-[1_1_12rem]")}>
         <h1
           id={titleId}
-          className={cn(
-            "text-3xl font-bold tracking-wide wrap-anywhere uppercase sm:text-4xl",
-            centered && "text-4xl sm:text-7xl",
-          )}
+          className="text-page-title font-bold wrap-anywhere uppercase"
         >
           {title}
         </h1>

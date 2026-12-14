@@ -274,7 +274,7 @@ export function AttributesPanel({
       </DndContext>
       <Dialog open={adding} onOpenChange={setAdding}>
         <DialogContent id="attr-dialog" className="max-w-lg">
-          <DialogTitle className="pr-8 text-xl">New attribute</DialogTitle>
+          <DialogTitle className="pr-8">New attribute</DialogTitle>
           <DialogDescription>
             It joins the list below; press Save to apply it.
           </DialogDescription>

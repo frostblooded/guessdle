@@ -47,14 +47,16 @@ export function VerifyPage() {
             className="spinner size-8 animate-spin text-primary"
             aria-hidden="true"
           />
-          <h1 className="text-2xl font-bold tracking-tight">Signing you in…</h1>
+          <h1 className="text-page-title font-bold uppercase">
+            Signing you in…
+          </h1>
           <p className="lede text-muted-foreground">
             One moment, then we take you to the game.
           </p>
         </div>
       ) : (
         <div id="verify-failed" className="flex flex-col items-center gap-4">
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 className="text-page-title font-bold uppercase">
             This link did not work
           </h1>
           <p id="verify-reason" className="lede text-muted-foreground">

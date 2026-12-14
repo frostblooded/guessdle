@@ -25,10 +25,7 @@ export function CardHeader({ className, ...props }: ComponentProps<"div">) {
 export function CardTitle({ className, ...props }: ComponentProps<"h2">) {
   return (
     <h2
-      className={cn(
-        "text-lg font-bold leading-tight tracking-tight",
-        className,
-      )}
+      className={cn("text-heading font-bold uppercase", className)}
       {...props}
     />
   );

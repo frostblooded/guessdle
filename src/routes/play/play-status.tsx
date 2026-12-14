@@ -102,7 +102,7 @@ export function GameHead({
       <div className="min-w-0 space-y-1 text-center sm:text-left">
         <h1
           id="game-title"
-          className="text-4xl font-bold tracking-wide wrap-anywhere uppercase"
+          className="text-page-title font-bold wrap-anywhere uppercase sm:text-game-title"
         >
           {title}
         </h1>

@@ -246,7 +246,7 @@ export function EntriesPanel({
           className="max-w-lg"
           aria-describedby={undefined}
         >
-          <DialogTitle className="pr-8 text-xl">
+          <DialogTitle className="pr-8">
             {draft.editing ? `Edit ${draft.editing.name}` : "New entry"}
           </DialogTitle>
           <form

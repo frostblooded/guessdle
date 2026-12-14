@@ -42,9 +42,7 @@ export function OwnProfilePage() {
   }
   return (
     <MessageCard className="items-stretch text-left">
-      <h1 className="text-2xl font-bold tracking-wide uppercase">
-        Pick a username
-      </h1>
+      <h1 className="text-page-title font-bold uppercase">Pick a username</h1>
       <p className="text-sm text-muted-foreground">
         Your profile shows your playlists and the games you made under it.
       </p>
@@ -68,7 +66,7 @@ function PlaylistCard({ playlist }: { playlist: PlaylistSummary }) {
         className="playlist-card flex h-full flex-col gap-1.5 rounded-lg border bg-card p-4 text-card-foreground no-underline transition-colors hover:border-primary hover:bg-muted"
       >
         <span className="flex flex-wrap items-center gap-2">
-          <strong className="text-lg tracking-wide break-words uppercase">
+          <strong className="text-heading break-words uppercase">
             {playlist.name}
           </strong>
           {!playlist.public && <Badge variant="outline">Private</Badge>}
@@ -196,7 +194,7 @@ export function ProfilePage() {
           <section aria-labelledby="playlists-heading" className="space-y-4">
             <h2
               id="playlists-heading"
-              className="text-xl font-bold tracking-wide uppercase"
+              className="text-heading font-bold uppercase"
             >
               Playlists
             </h2>
@@ -221,7 +219,7 @@ export function ProfilePage() {
             <section aria-labelledby="games-heading" className="space-y-4">
               <h2
                 id="games-heading"
-                className="text-xl font-bold tracking-wide uppercase"
+                className="text-heading font-bold uppercase"
               >
                 Games by {username}
               </h2>

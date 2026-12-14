@@ -49,7 +49,7 @@ export function DataSection() {
       aria-labelledby="data-heading"
       className="mt-6 rounded-lg border bg-card p-4 sm:p-6"
     >
-      <h2 id="data-heading" className="text-lg font-bold">
+      <h2 id="data-heading" className="mb-1 text-heading font-bold uppercase">
         Your data
       </h2>
       <p className="text-sm text-muted-foreground">
