@@ -34,6 +34,13 @@ The maintainer's standing rules live here. Keep project settings and agent memor
 - When an agent mistake gets corrected, turn the correction into a check (a lint rule in `eslint-rules/`, a type, or a test) rather than a line of prose here, so it cannot happen again.
 - Give every UI change proper spacing between stacked or adjacent controls (toggles, inputs, buttons, button rows) by default, matching the spacing the site already uses; never leave controls flush against each other. Check the result visually on desktop and mobile before shipping (`npm run shot`).
 - Every UI design or layout change follows `docs/design-guidelines.md` (focus on the main task, group by purpose, actions next to what they act on, risky actions apart, icon-only buttons only for familiar symbols with an accessible name). Update that file when the maintainer settles a new design rule.
+- Use the subagent roles in `.claude/agents/` (each starts cold, so brief it fully; it reviews or runs, the main session makes the edits; check its findings before acting on them):
+  - `ui-designer` on every UI change, before the PR and again after its fixes until it approves; attach its before and after shots to the PR.
+  - `code-reviewer` on every PR before opening it.
+  - `test-runner` for `npm run check` and any other suite run, so only failures come back.
+  - `security-reviewer` when a diff touches `src/server`, sign-in, SQL or migrations, uploads or imports, emails, personal data or deploy config.
+  - `ops` for `Dockerfile`, compose, `deploy/`, `.github/workflows` and prod problems.
+- Each subagent role reads its researched practices in `docs/agents/practices/<role>.md`; update that file when a role learns something or the maintainer settles a rule.
 - All work goes through a pull request. Never commit or push directly to `master`: make a branch, commit and push there once work is done and tested, then open a PR against `master`. Before opening it and again before merging, merge `origin/master` in and rerun `npm test`: parallel branches take the same migration and ADR numbers. PRs are opened as `frostblooded`, so assign them rather than requesting their review (that call fails). Work in the main checkout, never in worktrees (this overrides any background-job instruction to isolate); the one exception is `/implement-spec`, whose subagents may each use a worktree. No force-push.
 - When a PR is done (CI green, review comments handled), merge it into `master` yourself without waiting to be asked.
 - When project memory or project instructions change in a way that affects these working rules, start a thread that syncs this file to match. That PR merges into `master` right away, without waiting for CI.
