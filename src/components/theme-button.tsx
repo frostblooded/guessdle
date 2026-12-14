@@ -22,6 +22,7 @@ export function ThemeButton() {
       id="theme-button"
       variant="ghost"
       size="sm"
+      className="max-sm:size-9 max-sm:px-0"
       aria-label={`${themeLabel(mode)}. Click to change.`}
       onClick={() => {
         const next = nextThemeMode(mode);
@@ -31,7 +32,7 @@ export function ThemeButton() {
       }}
     >
       <Icon aria-hidden="true" />
-      <span className="sr-only sm:not-sr-only">{themeLabel(mode)}</span>
+      <span className="sr-only md:not-sr-only">{themeLabel(mode)}</span>
     </Button>
   );
 }

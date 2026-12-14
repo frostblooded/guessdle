@@ -1,10 +1,12 @@
+import { CircleHelp } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { useMe } from "../lib/api.ts";
+import { cn } from "../lib/utils.ts";
 import { AccountArea } from "./account-area.tsx";
 import { ThemeButton } from "./theme-button.tsx";
 import { Alert } from "./ui/alert.tsx";
-import { Button } from "./ui/button.tsx";
+import { Button, buttonVariants } from "./ui/button.tsx";
 
 function TilesMark() {
   return (
@@ -74,18 +76,15 @@ function Header() {
       >
         Skip to content
       </a>
-      <div className="mx-auto grid max-w-5xl grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 px-4 py-2 md:flex md:h-16 md:py-0">
+      <div className="mx-auto flex h-14 max-w-5xl items-center gap-x-2 px-4 sm:gap-x-4 md:h-16">
         <Link
-          className="brand flex items-center gap-2 text-lg font-bold tracking-tight text-foreground no-underline"
+          className="brand flex shrink-0 items-center gap-2 text-base font-bold sm:text-lg tracking-tight text-foreground no-underline"
           to="/"
         >
           <TilesMark />
-          <span className="uppercase tracking-wider">Guessdle</span>
+          <span className="uppercase sm:tracking-wider">Guessdle</span>
         </Link>
-        <nav
-          className="nav col-span-2 row-start-2 flex gap-1 md:col-auto md:row-auto"
-          aria-label="Main"
-        >
+        <nav className="nav hidden gap-1 md:flex" aria-label="Main">
           {LINKS.map(([to, label]) => (
             <Link
               key={to}
@@ -97,7 +96,20 @@ function Header() {
             </Link>
           ))}
         </nav>
-        <div className="tools flex min-w-0 items-center justify-end gap-2 md:ml-auto">
+        <div className="tools flex min-w-0 flex-1 items-center justify-end gap-1 sm:gap-2">
+          <Link
+            id="help-link"
+            to="/how-to-play"
+            aria-label="How to play"
+            title="How to play"
+            aria-current={current("/how-to-play")}
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "icon" }),
+              "size-9 aria-[current=page]:bg-secondary md:hidden",
+            )}
+          >
+            <CircleHelp aria-hidden="true" />
+          </Link>
           <ThemeButton />
           <AccountArea />
         </div>
