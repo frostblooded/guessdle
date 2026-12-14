@@ -35,7 +35,10 @@ export function CategoryCards({
   return (
     <section aria-labelledby="wiki-categories-title" className="space-y-3">
       <div className="space-y-1">
-        <h2 id="wiki-categories-title" className="text-lg font-bold">
+        <h2
+          id="wiki-categories-title"
+          className="text-heading font-bold uppercase"
+        >
           Categories
         </h2>
         <p className="text-sm text-muted-foreground">

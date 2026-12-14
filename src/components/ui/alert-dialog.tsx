@@ -33,7 +33,7 @@ export function AlertDialogTitle({
 }: ComponentProps<typeof Primitive.Title>) {
   return (
     <Primitive.Title
-      className={cn("text-lg font-bold", className)}
+      className={cn("text-heading font-bold uppercase", className)}
       {...props}
     />
   );

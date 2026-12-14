@@ -24,7 +24,7 @@ export function Players({
   const live = view.round?.live === true ? view.round : null;
   return (
     <Card className="party-players-card my-6 p-4 sm:p-5">
-      <h2 id="players-title" className="mb-2 text-lg font-bold">
+      <h2 id="players-title" className="mb-2 text-heading font-bold uppercase">
         Players
       </h2>
       <ol
@@ -212,7 +212,7 @@ function Round({ view, round }: { view: PartyView; round: FinishedRound }) {
 export function History({ view }: { view: PartyView }) {
   return (
     <section id="history" aria-labelledby="history-title">
-      <h2 id="history-title" className="mb-3 text-lg font-bold">
+      <h2 id="history-title" className="mb-3 text-heading font-bold uppercase">
         Finished rounds
       </h2>
       <div id="history-list">

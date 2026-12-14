@@ -59,7 +59,9 @@ export function QueuePanel({ active }: { active: boolean }) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-bold">Games waiting for approval</h2>
+      <h2 className="text-heading font-bold uppercase">
+        Games waiting for approval
+      </h2>
       <Alert
         id="queue-message"
         variant="warn"

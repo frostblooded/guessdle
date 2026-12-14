@@ -19,7 +19,7 @@ export function QuizRound({
   const [answer, setAnswer] = useState<string | undefined>(undefined);
   return (
     <section id="round" aria-labelledby="round-title">
-      <h2 id="round-title" className="mb-3 text-lg font-bold">
+      <h2 id="round-title" className="mb-3 text-heading font-bold uppercase">
         Question {round.number}
       </h2>
       <Card

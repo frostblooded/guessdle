@@ -219,7 +219,7 @@ export function RowsTable({
   return (
     <section aria-labelledby="wiki-rows-title" className="space-y-3">
       <div className="space-y-1">
-        <h2 id="wiki-rows-title" className="text-lg font-bold">
+        <h2 id="wiki-rows-title" className="text-heading font-bold uppercase">
           Rows
         </h2>
         <p className="text-sm text-muted-foreground">

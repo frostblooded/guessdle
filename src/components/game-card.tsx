@@ -98,7 +98,7 @@ export function GameCardItem({
         >
           <h2
             className={cn(
-              "flex flex-wrap items-center gap-2 text-xl font-bold tracking-wide uppercase",
+              "flex flex-wrap items-center gap-2 text-heading font-bold uppercase",
               corner !== undefined && !banner && "pr-10",
             )}
           >

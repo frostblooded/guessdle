@@ -41,7 +41,7 @@ export function DialogTitle({
 }: ComponentProps<typeof Primitive.Title>) {
   return (
     <Primitive.Title
-      className={cn("text-2xl font-bold uppercase", className)}
+      className={cn("text-heading font-bold uppercase", className)}
       {...props}
     />
   );

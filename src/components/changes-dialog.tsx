@@ -151,7 +151,7 @@ export function ChangesDialog({
       }}
     >
       <DialogContent id="changes-dialog" className="max-w-2xl">
-        <DialogTitle className="pr-8 text-xl">{`Changes to "${name}"`}</DialogTitle>
+        <DialogTitle className="pr-8">{`Changes to "${name}"`}</DialogTitle>
         <DialogDescription id="changes-since">{lede}</DialogDescription>
         {changes.isError && (
           <Alert variant="error" role="alert">

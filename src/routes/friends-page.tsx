@@ -30,7 +30,10 @@ function Section({
       aria-labelledby={`${id}-heading`}
       className="rounded-lg border bg-card p-4 sm:p-6"
     >
-      <h2 id={`${id}-heading`} className="mb-3 text-lg font-bold">
+      <h2
+        id={`${id}-heading`}
+        className="mb-3 text-heading font-bold uppercase"
+      >
         {title}
       </h2>
       {children}

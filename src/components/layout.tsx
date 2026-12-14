@@ -71,11 +71,11 @@ function Header() {
       </a>
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-x-2 px-4 sm:gap-x-4 md:h-16">
         <Link
-          className="brand flex shrink-0 items-center gap-2 text-base font-bold sm:text-lg tracking-tight text-foreground no-underline"
+          className="brand flex shrink-0 items-center gap-2 text-base font-bold sm:text-lg text-foreground no-underline"
           to="/"
         >
           <TilesMark />
-          <span className="uppercase sm:tracking-wider">Guessdle</span>
+          <span className="uppercase sm:tracking-[0.06em]">Guessdle</span>
         </Link>
         <nav className="nav hidden gap-1 md:flex" aria-label="Main">
           {LINKS.map(([to, label]) => (

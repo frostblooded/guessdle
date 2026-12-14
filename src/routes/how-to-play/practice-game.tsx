@@ -106,7 +106,7 @@ export function PracticeCard({
             {label}
           </p>
         )}
-        <h2 className="text-xl font-bold">{title}</h2>
+        <h2 className="text-heading font-bold uppercase">{title}</h2>
       </div>
       {children}
     </Card>

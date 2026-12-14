@@ -76,7 +76,7 @@ export function UsersPanel({ active }: { active: boolean }) {
   const admins = data.users.filter((user) => user.admin).length;
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-bold">Users</h2>
+      <h2 className="text-heading font-bold uppercase">Users</h2>
       <Alert
         id="users-message"
         variant="warn"
