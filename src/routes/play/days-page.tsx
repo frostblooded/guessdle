@@ -1,8 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import { EmptyState, PageHead } from "../../components/page.tsx";
 import { Alert } from "../../components/ui/alert.tsx";
-import { buttonVariants } from "../../components/ui/button.tsx";
 import { statusOf, type DaysResponse } from "../../game/days.ts";
 import {
   gameStorage,
@@ -65,20 +64,7 @@ export function DaysPage() {
       <PageHead
         titleId="game-title"
         title={name ?? "Past days"}
-        lede={
-          <p id="game-lede">
-            Past days: pick one to play it or see your guesses.
-          </p>
-        }
-        actions={
-          <Link
-            id="today-link"
-            className={buttonVariants({ variant: "outline", size: "sm" })}
-            to={`/g/${encodeURIComponent(slug)}`}
-          >
-            Play today&apos;s game
-          </Link>
-        }
+        lede={<p id="game-lede">Past days: pick one to play or review.</p>}
       />
       {typeof days.data === "string" && (
         <Alert id="notice" variant="warn" role="status" className="mb-4">

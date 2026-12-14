@@ -160,7 +160,7 @@ export function CreatePage() {
     <div className="mx-auto max-w-lg">
       <PageHead
         title="Create a game"
-        lede="Name it now. It starts as a draft only you can see, and you add the rest in the editor."
+        lede="It starts as a private draft; add the rest in the editor."
       />
       {user && !user.banned && <CreateForm />}
     </div>

@@ -185,7 +185,7 @@ test("the code form finds a party, and an unknown code says so", async ({
   const guest = await phone(browser, baseURL!);
   await guest.goto("/party");
   await guest.locator("#code-input").fill(code.toLowerCase());
-  await guest.getByRole("button", { name: "Find party" }).click();
+  await guest.getByRole("button", { name: "Join", exact: true }).click();
   await expect(guest).toHaveURL(new RegExp(`/party/${code}$`));
   await expect(guest.locator("#join-form")).toBeVisible();
 

@@ -22,7 +22,7 @@ export function GalleryPage() {
         title="Pick a game"
         lede={
           <>
-            A new mystery every day in each game. New to this?{" "}
+            New here?{" "}
             <Link
               className="font-medium text-primary underline"
               to="/how-to-play"
