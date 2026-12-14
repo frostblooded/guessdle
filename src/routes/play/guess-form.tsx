@@ -72,7 +72,7 @@ export function ModeSwitch({
             type="button"
             aria-pressed={mode === option.mode}
             className={cn(
-              "cursor-pointer rounded px-3 py-1 font-medium transition-colors",
+              "cursor-pointer rounded px-2 py-1 font-medium transition-colors sm:px-3",
               mode === option.mode
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground",
@@ -128,7 +128,7 @@ export function GuessForm({
           hidden={hidden}
         >
           {modeSwitch}
-          <div className="-mr-2 ml-auto flex gap-1">{roundActions}</div>
+          <div className="ml-auto flex gap-2">{roundActions}</div>
         </div>
       )}
       <div id="new-guess-row" className="guess-row flex gap-2" hidden={hidden}>

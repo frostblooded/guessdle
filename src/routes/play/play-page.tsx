@@ -154,14 +154,16 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
         actions={
           <PlayActions
             slug={slug}
-            pastDays={<PastDaysLink slug={slug} />}
+            pastDays={<PastDaysLink slug={slug} iconOnly />}
             canHost={playable !== null && !closed}
             canEdit={playable?.canEdit === true}
             saveName={playable && !closed ? playable.name : undefined}
           />
         }
       />
-      {playable && <PlayStatus slug={slug} view={playable} />}
+      {playable && (
+        <PlayStatus slug={slug} view={playable} quiet={cannotPlay} />
+      )}
       <Alert id="notice" variant="warn" role="status" className="mb-4">
         {shownNotice}
       </Alert>
@@ -183,7 +185,7 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
             reveal={result?.photo}
           />
         )}
-        <Card className="play-card mb-6 flex flex-col gap-4 p-4 sm:p-5">
+        <Card className="play-card mb-6 flex flex-col gap-4 p-3 sm:p-5">
           <GuessForm
             modes={modes}
             names={names}
@@ -199,24 +201,26 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
                 <Button
                   id="give-up-button"
                   variant="ghost"
-                  size="sm"
-                  className="px-2 text-muted-foreground"
+                  size="icon"
+                  className="size-9 text-muted-foreground sm:size-10"
+                  aria-label="Give up"
+                  title="Give up"
                   disabled={cannotPlay || loading}
                   onClick={() => void session.giveUp()}
                 >
-                  <Flag aria-hidden="true" className="hidden sm:inline" />
-                  Give up
+                  <Flag aria-hidden="true" />
                 </Button>
                 <Button
                   id="reset-guesses-button"
                   variant="ghost"
-                  size="sm"
-                  className="px-2 text-muted-foreground"
+                  size="icon"
+                  className="size-9 text-muted-foreground sm:size-10"
+                  aria-label="Reset"
+                  title="Reset"
                   disabled={cannotPlay || rows.length === 0}
                   onClick={askReset}
                 >
-                  <RotateCcw aria-hidden="true" className="hidden sm:inline" />
-                  Reset
+                  <RotateCcw aria-hidden="true" />
                 </Button>
               </>
             }
@@ -235,6 +239,7 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
             </Button>
             <Button
               id="reset-button"
+              variant="outline"
               hidden={!finished}
               disabled={cannotPlay}
               onClick={askReset}

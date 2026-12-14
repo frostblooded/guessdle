@@ -1,3 +1,4 @@
+import { CalendarDays } from "lucide-react";
 import { Link } from "react-router";
 import { MessageCard, PageHead } from "../../components/page.tsx";
 import { buttonVariants } from "../../components/ui/button.tsx";
@@ -5,14 +6,26 @@ import { dateOfDay } from "../../game/date.ts";
 import { dayLabel } from "../../game/days.ts";
 import { FAILURES } from "../../game/failures.ts";
 
-export function PastDaysLink({ slug }: { slug: string }) {
+export function PastDaysLink({
+  slug,
+  iconOnly = false,
+}: {
+  slug: string;
+  iconOnly?: boolean;
+}) {
   return (
     <Link
       id="past-days-link"
-      className={buttonVariants({ variant: "outline", size: "sm" })}
+      className={buttonVariants(
+        iconOnly
+          ? { variant: "ghost", size: "icon", className: "size-11 sm:size-10" }
+          : { variant: "outline", size: "sm" },
+      )}
+      aria-label={iconOnly ? "Past days" : undefined}
+      title={iconOnly ? "Past days" : undefined}
       to={`/g/${encodeURIComponent(slug)}/days`}
     >
-      Past days
+      {iconOnly ? <CalendarDays aria-hidden="true" /> : "Past days"}
     </Link>
   );
 }

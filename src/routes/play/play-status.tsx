@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { SaveButton } from "../../components/save-to-playlist.tsx";
-import { Pencil } from "lucide-react";
+import { PartyPopper, Pencil } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ReviewButtons } from "../../components/review-buttons.tsx";
@@ -17,12 +17,20 @@ export interface StatusView {
   canApprove?: boolean;
 }
 
-export function PlayStatus({ slug, view }: { slug: string; view: StatusView }) {
+export function PlayStatus({
+  slug,
+  view,
+  quiet = false,
+}: {
+  slug: string;
+  view: StatusView;
+  quiet?: boolean;
+}) {
   const client = useQueryClient();
   const [error, setError] = useState("");
   const { status } = view;
   const notice =
-    status === undefined
+    status === undefined || quiet
       ? ""
       : statusNotice({
           status,
@@ -32,16 +40,15 @@ export function PlayStatus({ slug, view }: { slug: string; view: StatusView }) {
 
   return (
     <>
-      <div className="game-status mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 empty:hidden">
+      <div className="game-status mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center empty:hidden sm:justify-between sm:text-left">
         {notice && (
-          <Alert
+          <p
             id="status-notice"
-            variant="warn"
             role="status"
-            className="play-status flex-[1_1_18rem]"
+            className="play-status flex-[1_1_18rem] text-sm text-warn"
           >
             {notice}
-          </Alert>
+          </p>
         )}
         {view.canApprove && (
           <span className="play-status flex gap-2">
@@ -91,7 +98,7 @@ export function GameHead({
   actions: ReactNode;
 }) {
   return (
-    <div className="page-head mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
+    <div className="page-head mb-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
       <div className="min-w-0 space-y-1 text-center sm:text-left">
         <h1
           id="game-title"
@@ -103,7 +110,7 @@ export function GameHead({
       </div>
       <div
         id="game-actions"
-        className="flex items-start justify-between gap-4 sm:ml-auto sm:justify-end"
+        className="flex flex-wrap items-center justify-center gap-2 sm:ml-auto sm:justify-end"
       >
         {actions}
       </div>
@@ -124,37 +131,39 @@ export function PlayActions({
   saveName?: string | undefined;
   pastDays?: ReactNode;
 }) {
-  const outline = buttonVariants({ variant: "outline", size: "sm" });
+  const icon = buttonVariants({
+    variant: "ghost",
+    size: "icon",
+    className: "size-11 sm:size-10",
+  });
   return (
     <>
-      <div className="flex flex-wrap gap-2">
-        {pastDays}
-        {canHost && (
-          <Link
-            id="party-host-link"
-            className={outline}
-            to={`/party?host=${encodeURIComponent(slug)}`}
-          >
-            Host a party
-          </Link>
-        )}
-      </div>
-      <div className="flex shrink-0 gap-2">
-        {canEdit && (
-          <Link
-            id="edit-link"
-            className={buttonVariants({ variant: "outline", size: "icon-sm" })}
-            aria-label="Edit game"
-            title="Edit game"
-            to={`/g/${encodeURIComponent(slug)}/edit`}
-          >
-            <Pencil aria-hidden="true" />
-          </Link>
-        )}
-        {saveName !== undefined && (
-          <SaveButton slug={slug} name={saveName} iconOnly />
-        )}
-      </div>
+      {pastDays}
+      {canHost && (
+        <Link
+          id="party-host-link"
+          className={icon}
+          aria-label="Host a party"
+          title="Host a party"
+          to={`/party?host=${encodeURIComponent(slug)}`}
+        >
+          <PartyPopper aria-hidden="true" />
+        </Link>
+      )}
+      {canEdit && (
+        <Link
+          id="edit-link"
+          className={icon}
+          aria-label="Edit game"
+          title="Edit game"
+          to={`/g/${encodeURIComponent(slug)}/edit`}
+        >
+          <Pencil aria-hidden="true" />
+        </Link>
+      )}
+      {saveName !== undefined && (
+        <SaveButton slug={slug} name={saveName} iconOnly />
+      )}
     </>
   );
 }

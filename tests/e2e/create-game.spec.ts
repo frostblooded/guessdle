@@ -200,6 +200,7 @@ test("the owner of an empty draft sees why it cannot be played, not a connection
   await expect(page.locator("#loading-state")).toBeHidden();
   await expect(page.locator("#notice")).toContainText("needs an entry");
   await expect(page.locator("#notice")).not.toContainText("connection");
+  await expect(page.locator("#status-notice")).toBeHidden();
   await expect(page.locator("#edit-link")).toBeVisible();
   await expectPlayDisabled(page);
 });
