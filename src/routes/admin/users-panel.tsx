@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import {
   AlertDialog,
@@ -89,7 +90,7 @@ export function UsersPanel({ active }: { active: boolean }) {
           <tr>
             <TableHead>Name</TableHead>
             <TableHead>Email</TableHead>
-            <TableHead>Last seen</TableHead>
+            <TableHead className="hidden sm:table-cell">Last seen</TableHead>
             <TableHead>Role</TableHead>
             <TableHead>
               <span className="sr-only">Action</span>
@@ -100,8 +101,13 @@ export function UsersPanel({ active }: { active: boolean }) {
           {data.users.map((user) => (
             <TableRow key={user.id} data-email={user.email}>
               <TableCell className="font-medium">{user.name}</TableCell>
-              <TableCell className="break-all">{user.email}</TableCell>
-              <TableCell className="whitespace-nowrap">
+              <TableCell
+                className="max-w-[10rem] truncate sm:max-w-none"
+                title={user.email}
+              >
+                {user.email}
+              </TableCell>
+              <TableCell className="hidden whitespace-nowrap sm:table-cell">
                 {new Date(user.lastSeen).toLocaleString()}
               </TableCell>
               <TableCell>
@@ -140,7 +146,7 @@ export function UsersPanel({ active }: { active: boolean }) {
                       })
                     }
                   >
-                    {user.admin ? "DEMOTE" : "PROMOTE"}
+                    {user.admin ? "Demote" : "Promote"}
                   </Button>
                   {user.banned ? (
                     <Button
@@ -151,7 +157,7 @@ export function UsersPanel({ active }: { active: boolean }) {
                         void act("DELETE", user, BAN_FAILED, {}, "/ban")
                       }
                     >
-                      UNBAN
+                      Unban
                     </Button>
                   ) : (
                     <BanButton
@@ -163,9 +169,11 @@ export function UsersPanel({ active }: { active: boolean }) {
                     />
                   )}
                   <Button
-                    className="user-delete"
-                    variant="destructive"
-                    size="sm"
+                    className="user-delete ml-2 text-error"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`Delete ${user.email}`}
+                    title="Delete"
                     disabled={user.id === data.self}
                     onClick={() => {
                       if (
@@ -177,7 +185,7 @@ export function UsersPanel({ active }: { active: boolean }) {
                       }
                     }}
                   >
-                    DELETE
+                    <Trash2 aria-hidden="true" />
                   </Button>
                 </span>
               </TableCell>
@@ -219,7 +227,7 @@ function BanButton({
         disabled={disabled}
         onClick={() => setOpen(true)}
       >
-        BAN
+        Ban
       </Button>
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent>

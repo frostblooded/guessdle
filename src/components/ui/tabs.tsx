@@ -11,7 +11,7 @@ export function TabsList({
   return (
     <Primitive.List
       className={cn(
-        "tabs flex w-full flex-wrap gap-1 rounded-lg bg-muted p-1 sm:inline-flex sm:w-auto",
+        "tabs flex w-full gap-1 overflow-x-auto rounded-lg bg-muted p-1 sm:inline-flex sm:w-auto",
         className,
       )}
       {...props}

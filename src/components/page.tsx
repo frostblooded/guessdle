@@ -21,7 +21,7 @@ export function PageHead({
         centered && "mb-8 flex-col items-center text-center sm:mt-4",
       )}
     >
-      <div className={cn("min-w-0 space-y-2", !centered && "flex-[1_1_18rem]")}>
+      <div className={cn("min-w-0 space-y-2", !centered && "flex-[1_1_12rem]")}>
         <h1
           id={titleId}
           className={cn(

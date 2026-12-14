@@ -99,7 +99,7 @@ test("an admin promotes and demotes a user; self-demotion is disabled and refuse
 
   await row(player).locator(".role-toggle").click();
   await expect(row(player)).toContainText("admin");
-  await expect(row(player).locator(".role-toggle")).toHaveText("DEMOTE");
+  await expect(row(player).locator(".role-toggle")).toHaveText("Demote");
   // Effective on the promoted user's next request
   expect((await playerPage.request.get("/api/admin/users")).status()).toBe(200);
 
