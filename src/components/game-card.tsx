@@ -120,7 +120,9 @@ export function GameCardItem({
         </div>
       </Link>
       {corner !== undefined && (
-        <div className="absolute top-2 right-2 z-10">{corner}</div>
+        <div className="absolute top-2 right-2 z-10" data-overlay>
+          {corner}
+        </div>
       )}
     </li>
   );

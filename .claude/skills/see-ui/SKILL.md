@@ -21,7 +21,7 @@ One driver for every visual check: `npm run shot -- [options] <path> ...` (`scri
 
    It starts the e2e server (Docker Postgres, test sign-in) on port 8090 unless `--base` points at one. `@game` is a fresh game owned by the `--as` player. `--click` runs in order before the shot. `node scripts/shot.mjs --help` lists every option.
 3. Open the PNGs it prints (in `shots/`, gitignored) and look: spacing between controls (CLAUDE.md), nothing cut off or overlapping, both themes readable, the phone without sideways scrolling.
-4. A `PROBLEM` line means a page error, console error, 5xx or sideways scroll. Fix it, or say why it is expected.
+4. A `PROBLEM` line means a page error, console error, 5xx, sideways scroll, or a layout problem: controls that overlap or sit under 4px apart, or text squeezed to about one word per line (`tests/e2e/layout-problems.ts`; a control group that is meant to touch, like a segmented toggle, goes in `role="group"`, and a control floating over a card in `data-overlay`). Fix it, or say why it is expected.
 5. Attach the before and after shots to the PR or the reply as evidence, so review is of what the player sees.
 
 The words to use for each page and feature are in `docs/features.md`.

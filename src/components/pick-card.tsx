@@ -1,7 +1,8 @@
 import type { ComponentProps } from "react";
 import { cn } from "../lib/utils.ts";
 
-export const PICK_GRID = "grid grid-cols-3 gap-1.5 sm:grid-cols-5 sm:gap-2";
+export const PICK_GRID =
+  "grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-3 sm:grid-cols-5 sm:gap-2";
 
 export function PickCard({
   name,

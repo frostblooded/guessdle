@@ -6,6 +6,7 @@ import { existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { chromium } from "@playwright/test";
+import { layoutProblems } from "../tests/e2e/layout-problems.ts";
 
 const HELP = `Usage: node scripts/shot.mjs [options] <path> [<path> ...]
 
@@ -22,7 +23,9 @@ const HELP = `Usage: node scripts/shot.mjs [options] <path> [<path> ...]
 
 Without --base it starts tests/e2e/serve.ts (Docker Postgres, test sign-in) on port 8090 and
 stops it after. Run npm run build first: the server serves dist/. Exits 1 if any page logged a
-page error, a console error or a 5xx, or scrolled sideways.`;
+page error, a console error or a 5xx, scrolled sideways, or has controls that overlap or
+sit less than 4px apart, or text squeezed to about one word per line
+(tests/e2e/layout-problems.ts).`;
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -184,6 +187,7 @@ try {
         if (scroll > client + 1) {
           problems.push(`scrolls sideways: ${scroll}px wide in ${client}px`);
         }
+        problems.push(...(await page.evaluate(layoutProblems)));
         const file = join(out, `${name}.png`);
         await page.screenshot({ path: file, fullPage: values.full });
         const video = page.video();
