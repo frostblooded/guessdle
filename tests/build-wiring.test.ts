@@ -81,7 +81,7 @@ describe("build output is wired through the pages and the deploy", () => {
     assert.match(conf, /location = \/ \{[^}]*try_files \/index\.html =404;/);
     assert.match(
       conf,
-      /location ~ \^\/\(login\|verify\|admin\|how-to-play\|create\|my-games\|profile\|settings\|friends\)\$ \{[^}]*try_files \/index\.html =404;/,
+      /location ~ \^\/\(login\|verify\|admin\|how-to-play\|create\|my-games\|profile\|settings\|friends\|privacy\)\$ \{[^}]*try_files \/index\.html =404;/,
     );
     assert.match(
       conf,
@@ -151,6 +151,23 @@ describe("build output is wired through the pages and the deploy", () => {
       /\$request_uri|\$request |\$args|\$query_string|\$http_referer/,
     );
     assert.match(conf, /access_log \S+ noquery;/);
+  });
+
+  it("every prod service rotates its Docker logs, so logged IPs age out", () => {
+    const compose = read("deploy/compose.prod.yaml");
+    assert.match(
+      compose,
+      /^x-logging: &logging\n {2}driver: json-file\n {2}options:\n {4}max-size: 10m\n {4}max-file: "3"$/m,
+    );
+    const services = compose.split(/^services:$/m)[1]!.split(/^volumes:$/m)[0]!;
+    const names = [...services.matchAll(/^ {2}([a-z]+):$/gm)].map((m) => m[1]);
+    assert.deepEqual(names, ["web", "api", "db", "backup"]);
+    for (const name of names) {
+      assert.match(
+        services,
+        new RegExp(`^ {2}${name}:\\n {4}logging: \\*logging$`, "m"),
+      );
+    }
   });
 
   it("a deploy fails when the API never gets healthy", () => {

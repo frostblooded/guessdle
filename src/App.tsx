@@ -20,6 +20,7 @@ import {
 } from "./routes/playlists/profile-page.tsx";
 import { DaysPage } from "./routes/play/days-page.tsx";
 import { PlayPage } from "./routes/play/play-page.tsx";
+import { PrivacyPage } from "./routes/privacy-page.tsx";
 import { SettingsPage } from "./routes/settings-page.tsx";
 import { VerifyPage } from "./routes/verify-page.tsx";
 
@@ -65,6 +66,7 @@ export function App({ legacyWiped }: { legacyWiped: boolean }) {
           />
           <Route caseSensitive path="/settings" element={<SettingsPage />} />
           <Route caseSensitive path="/friends" element={<FriendsPage />} />
+          <Route caseSensitive path="/privacy" element={<PrivacyPage />} />
           <Route caseSensitive path="/login" element={<LoginPage />} />
           <Route caseSensitive path="/verify" element={<VerifyPage />} />
           <Route caseSensitive path="/admin" element={<AdminPage />} />

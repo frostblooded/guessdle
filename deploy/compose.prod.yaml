@@ -1,7 +1,15 @@
 # Prod on the home server: ./start.sh. The host's cloudflared tunnel points at http://guessdle-server:8080.
 # Secrets come from the untracked deploy/.env on the server (keys in docs/deploy.md).
+# Docker keeps at most 3 x 10 MB of logs per service, so access logs with IPs age out (docs/architecture.md, Privacy)
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
 services:
   web:
+    logging: *logging
     build:
       context: ..
       dockerfile: Dockerfile
@@ -17,6 +25,7 @@ services:
     restart: unless-stopped
 
   api:
+    logging: *logging
     build:
       context: ..
       dockerfile: Dockerfile
@@ -49,6 +58,7 @@ services:
     restart: unless-stopped
 
   db:
+    logging: *logging
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: petdle
@@ -66,6 +76,7 @@ services:
 
   # Nightly pg_dump + weekly restore test; dumps hold user emails (docs/backup-runbook.md)
   backup:
+    logging: *logging
     build:
       context: ..
       dockerfile: Dockerfile

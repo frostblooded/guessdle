@@ -97,6 +97,11 @@ export function uploadRefs(pool: pg.Pool, dir: string) {
       const { rowCount } = await pool.query("delete from users where id = $1", [
         userId,
       ]);
+      for (const table of ["game_results", "quiz_results"]) {
+        await pool.query(`delete from ${table} where player = $1`, [
+          `user:${userId}`,
+        ]);
+      }
       await release(rowCount === 1 ? rows.map((r) => r.url) : []);
       return rowCount === 1;
     },
