@@ -200,7 +200,7 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
                   id="give-up-button"
                   variant="ghost"
                   size="sm"
-                  className="bg-transparent px-2 text-muted-foreground"
+                  className="px-2 text-muted-foreground"
                   disabled={cannotPlay || loading}
                   onClick={() => void session.giveUp()}
                 >
@@ -211,7 +211,7 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
                   id="reset-guesses-button"
                   variant="ghost"
                   size="sm"
-                  className="bg-transparent px-2 text-muted-foreground"
+                  className="px-2 text-muted-foreground"
                   disabled={cannotPlay || rows.length === 0}
                   onClick={askReset}
                 >

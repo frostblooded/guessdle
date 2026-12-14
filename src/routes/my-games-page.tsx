@@ -48,7 +48,7 @@ function Row({ game, onError }: { game: Mine; onError: () => void }) {
   };
   return (
     <li className="mine-row flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border bg-card p-4 shadow-sm">
-      <div className="min-w-0 flex-1 space-y-1">
+      <div className="min-w-0 flex-[1_1_14rem] space-y-1">
         <div className="flex flex-wrap items-center gap-2">
           <strong className="break-words">{game.name}</strong>
           <Badge
@@ -65,27 +65,29 @@ function Row({ game, onError }: { game: Mine; onError: () => void }) {
           {game.rejectReason ? `. Rejected: ${game.rejectReason}` : ""}
         </p>
       </div>
-      <div className="flex gap-2">
-        <Link
-          className={buttonVariants({
-            variant: "outline",
-            size: "sm",
-            className: "no-underline",
-          })}
-          to={`/g/${slug}/edit`}
-        >
-          Edit
-        </Link>
-        <Link
-          className={buttonVariants({
-            variant: "ghost",
-            size: "sm",
-            className: "no-underline",
-          })}
-          to={`/g/${slug}`}
-        >
-          View
-        </Link>
+      <div className="flex flex-wrap gap-x-4 gap-y-2">
+        <div className="flex gap-2">
+          <Link
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className: "no-underline",
+            })}
+            to={`/g/${slug}/edit`}
+          >
+            Edit
+          </Link>
+          <Link
+            className={buttonVariants({
+              variant: "ghost",
+              size: "sm",
+              className: "no-underline",
+            })}
+            to={`/g/${slug}`}
+          >
+            View
+          </Link>
+        </div>
         <Button
           variant="ghost"
           size="sm"

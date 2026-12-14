@@ -49,7 +49,7 @@ export function ModeSwitch({
   return (
     <div
       className={cn(
-        "flex items-center gap-2 text-sm text-muted-foreground",
+        "flex flex-wrap items-center gap-2 text-sm text-muted-foreground",
         !inline && "justify-center",
       )}
     >

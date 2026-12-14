@@ -15,7 +15,7 @@ export const buttonVariants = cva(
         outline:
           "border border-input bg-card text-foreground shadow-xs hover:bg-secondary",
         secondary: "bg-secondary text-foreground hover:bg-secondary/80",
-        ghost: "bg-background text-foreground hover:bg-secondary",
+        ghost: "bg-transparent text-foreground hover:bg-secondary",
         link: "bg-transparent text-primary underline-offset-4 hover:underline",
       },
       size: {

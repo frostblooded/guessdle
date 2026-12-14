@@ -2,14 +2,17 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const WCAG_AA = 4.5;
 
-// Contrast ratio of an element's text color on its own background color
+// Contrast ratio of an element's text color on the nearest opaque background behind it
 async function contrast(locator: Locator): Promise<number> {
   return locator.evaluate((el: Element): number => {
-    const channels = (css: string): number[] =>
-      css
-        .match(/[\d.]+/g)!
-        .slice(0, 3)
-        .map(Number);
+    const paint = document.createElement("canvas").getContext("2d")!;
+    const rgba = (css: string): number[] => {
+      paint.clearRect(0, 0, 1, 1);
+      paint.fillStyle = css;
+      paint.fillRect(0, 0, 1, 1);
+      return [...paint.getImageData(0, 0, 1, 1).data];
+    };
+    const channels = (css: string): number[] => rgba(css).slice(0, 3);
     const luminance = ([r, g, b]: number[]): number => {
       const [lr, lg, lb] = [r, g, b].map((v) => {
         const c = v! / 255;
@@ -17,9 +20,17 @@ async function contrast(locator: Locator): Promise<number> {
       });
       return 0.2126 * lr! + 0.7152 * lg! + 0.0722 * lb!;
     };
-    const style = getComputedStyle(el);
-    const a = luminance(channels(style.color));
-    const b = luminance(channels(style.backgroundColor));
+    const opaque = (at: Element | null): string => {
+      for (; at; at = at.parentElement) {
+        const color = getComputedStyle(at).backgroundColor;
+        if (rgba(color)[3]! >= 128) {
+          return color;
+        }
+      }
+      return getComputedStyle(document.body).backgroundColor;
+    };
+    const a = luminance(channels(getComputedStyle(el).color));
+    const b = luminance(channels(opaque(el)));
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   });
 }

@@ -91,7 +91,7 @@ function Header() {
               key={to}
               to={to}
               aria-current={current(to)}
-              className="rounded-md bg-background px-3 py-1.5 text-sm lowercase text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline aria-[current=page]:font-bold aria-[current=page]:text-foreground aria-[current=page]:underline"
+              className="rounded-md bg-transparent px-3 py-1.5 text-sm lowercase text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline aria-[current=page]:font-bold aria-[current=page]:text-foreground aria-[current=page]:underline"
             >
               {label}
             </Link>
@@ -118,13 +118,13 @@ function Footer() {
     <footer className="site-footer mt-auto border-t">
       <div className="footer-inner mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>Guessdle: new games to guess every day.</p>
-        <nav className="flex gap-4" aria-label="Footer">
+        <nav className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Footer">
           {links.map(([to, label]) => (
             <Link
               key={to}
               to={to}
               aria-current={current(to)}
-              className="lowercase text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
+              className="whitespace-nowrap lowercase text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
             >
               {label}
             </Link>

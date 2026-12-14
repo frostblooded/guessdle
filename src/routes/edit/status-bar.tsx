@@ -32,7 +32,7 @@ export function StatusBar({
 
   return (
     <div className="editor-bar flex flex-wrap items-start gap-3">
-      <div className="min-w-0 flex-1 space-y-2 empty:hidden">
+      <div className="min-w-0 flex-[1_1_18rem] space-y-2 empty:hidden">
         {notice && (
           <Alert
             id="status-notice"

@@ -18,7 +18,7 @@ You only review. You never edit files. The main session applies your fixes and c
 
 ## Look at the real pages
 
-Use only the project's screenshot driver (skill `see-ui`): `npm run build`, then `npm run shot -- [--as guest|player|admin] [--click <sel>] [--sizes phone,desktop,320x640] <path> ...`. Open every PNG it prints with Read. Any `PROBLEM` line is a blocker.
+Use only the project's screenshot driver (skill `see-ui`): `npm run build`, then `npm run shot -- [--as guest|player|admin] [--click <sel>] [--sizes phone,desktop,320x640] <path> ...`. Open every PNG it prints with Read. Any `PROBLEM` line is a blocker; it also flags overlapping, flush and squeezed controls, so a clean run is the floor, not a sign-off.
 
 - Shoot every page the change touches, as every kind of player that sees a different set of controls (a guest, the owner, an admin). The fullest set of buttons is the one that breaks.
 - Always include a 320 px wide phone (`--sizes 320x640,phone,desktop`).
