@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { Eye, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { EmptyState, PageHead } from "../components/page.tsx";
@@ -27,6 +27,7 @@ const STATUS_BADGE = {
 } as const;
 
 function Row({ game, onError }: { game: Mine; onError: () => void }) {
+  const icon = buttonVariants({ variant: "ghost", size: "icon" });
   const queryClient = useQueryClient();
   const slug = encodeURIComponent(game.slug);
   const remove = async (): Promise<void> => {
@@ -65,37 +66,34 @@ function Row({ game, onError }: { game: Mine; onError: () => void }) {
           {game.rejectReason ? `. Rejected: ${game.rejectReason}` : ""}
         </p>
       </div>
-      <div className="flex flex-wrap gap-x-4 gap-y-2">
+      <div className="flex flex-wrap items-center gap-4">
         <div className="flex gap-2">
           <Link
-            className={buttonVariants({
-              variant: "outline",
-              size: "sm",
-              className: "no-underline",
-            })}
+            className={icon}
+            aria-label={`Edit ${game.name}`}
+            title="Edit"
             to={`/g/${slug}/edit`}
           >
-            Edit
+            <Pencil aria-hidden="true" />
           </Link>
           <Link
-            className={buttonVariants({
-              variant: "ghost",
-              size: "sm",
-              className: "no-underline",
-            })}
+            className={icon}
+            aria-label={`View ${game.name}`}
+            title="View"
             to={`/g/${slug}`}
           >
-            View
+            <Eye aria-hidden="true" />
           </Link>
         </div>
         <Button
           variant="ghost"
-          size="sm"
+          size="icon"
           className="text-error"
           aria-label={`Delete ${game.name}`}
+          title="Delete"
           onClick={() => void remove()}
         >
-          Delete
+          <Trash2 aria-hidden="true" />
         </Button>
       </div>
     </li>
@@ -117,11 +115,14 @@ export function MyGamesPage() {
         title="My games"
         actions={
           <Link
-            className={buttonVariants({ className: "no-underline" })}
+            className={buttonVariants({
+              className: "size-11 px-0 no-underline sm:h-10 sm:w-auto sm:px-4",
+            })}
+            title="Create a game"
             to="/create"
           >
             <Plus aria-hidden="true" />
-            Create a game
+            <span className="sr-only sm:not-sr-only">Create a game</span>
           </Link>
         }
       />

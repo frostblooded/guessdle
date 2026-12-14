@@ -35,7 +35,11 @@ function AdminApp() {
     <div id="admin-app">
       <PageHead title="Admin" />
       <Tabs value={tab} onValueChange={setTab} className="space-y-4">
-        <TabsList id="admin-tabs" aria-label="Admin sections">
+        <TabsList
+          id="admin-tabs"
+          aria-label="Admin sections"
+          className="[mask-image:linear-gradient(to_right,black_85%,transparent)] sm:[mask-image:none]"
+        >
           {tabs.map(([value, label, panel]) => (
             <TabsTrigger key={value} value={value} panelId={panel}>
               {label}
