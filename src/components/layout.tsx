@@ -109,7 +109,11 @@ function Header() {
 function Footer() {
   const current = useCurrent();
   const { data: user } = useMe();
-  const links = user ? LINKS : [...LINKS, ["/login", "Sign in"] as const];
+  const links = [
+    ...LINKS,
+    ["/privacy", "Privacy"] as const,
+    ...(user ? [] : [["/login", "Sign in"] as const]),
+  ];
   return (
     <footer className="site-footer mt-auto border-t">
       <div className="footer-inner mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">

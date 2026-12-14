@@ -192,7 +192,12 @@ function LoginForm() {
           {busy ? "Sending…" : "Email me a link"}
         </Button>
         <p className="fine-print text-center text-xs text-muted-foreground">
-          Your game progress today is kept when you sign in.
+          Your game progress today is kept when you sign in. We use your email
+          only to sign you in and for the notices you choose; see{" "}
+          <Link id="login-privacy" to="/privacy">
+            Privacy
+          </Link>
+          .
         </p>
       </form>
     </>

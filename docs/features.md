@@ -62,6 +62,12 @@ Every user-facing feature, by page, with the names to use for it (terms from `GL
 ## `/settings`
 
 - **Settings**: Username, approval and friend request email switches. Code: `src/routes/settings-page.tsx`, `src/components/username-form.tsx`. Tests: `tests/ui/settings-page.test.tsx`, `tests/e2e/mobile-pages.spec.ts`.
+- **Download my data**: a JSON file of every row tied to the account (`GET /api/me/export`). Code: `src/routes/settings-data.tsx`, `src/server/account.ts`. Tests: `tests/integration/account.test.ts`, `tests/ui/settings-page.test.tsx`.
+- **Delete my account**: deletes the account with its games, playlists, results, friends and uploads after one confirm popup (`DELETE /api/me`). Code: `src/routes/settings-data.tsx`, `src/server/routes/account.ts`. Tests: `tests/integration/account.test.ts`, `tests/ui/settings-page.test.tsx`.
+
+## `/privacy`
+
+- **Privacy**: the GDPR privacy notice, linked from the footer, the sign-in form and Settings. Code: `src/routes/privacy-page.tsx`. Tests: `tests/ui/privacy-page.test.tsx`.
 
 ## `/friends`
 

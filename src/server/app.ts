@@ -21,6 +21,7 @@ import { quizRoutes } from "./routes/quiz.ts";
 import { playlistRoutes } from "./routes/playlists.ts";
 import { friendRoutes } from "./routes/friends.ts";
 import { settingsRoutes } from "./routes/settings.ts";
+import { accountRoutes } from "./routes/account.ts";
 import { tutorialRoutes } from "./routes/tutorial.ts";
 import { fetchImportImage, type FetchImage } from "./import.ts";
 
@@ -125,6 +126,7 @@ export function createApp({
   playlistRoutes(app, ctx, writeLimit);
   friendRoutes(app, ctx, writeLimit);
   settingsRoutes(app, ctx);
+  accountRoutes(app, ctx, uploadsDir);
   tutorialRoutes(app, ctx);
   shellRoutes(app, ctx, shellDir);
 

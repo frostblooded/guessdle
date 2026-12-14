@@ -276,3 +276,12 @@ export async function mailRequest(
     console.error("Could not mail the friend request", err);
   }
 }
+
+export const EMAIL_INVITE_KEEP_MS = 30 * 24 * 3600_000;
+
+export async function expireEmailInvites(q: Q, now: Date): Promise<void> {
+  await q.query(
+    "delete from friend_email_requests where addressee_id is null and created_at < $1",
+    [new Date(now.getTime() - EMAIL_INVITE_KEEP_MS)],
+  );
+}

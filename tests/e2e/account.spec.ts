@@ -124,3 +124,40 @@ test("mutating requests that are not JSON or come from another origin are refuse
   });
   expect(foreign.status()).toBe(403);
 });
+
+test("Delete my account in Settings signs out and the account is gone", async ({
+  page,
+}) => {
+  const email = `gone-${Math.random().toString(36).slice(2)}@example.test`;
+  await stubLogin(page, { email, name: "Gone" });
+  await page.goto("/settings");
+  await expect(page.locator("#export-data")).toHaveAttribute(
+    "href",
+    "/api/me/export",
+  );
+  const exported = await page.request.get("/api/me/export");
+  expect((await exported.json()).users[0].email).toBe(email);
+  await page.locator("#delete-account").click();
+  await page.locator("#confirm-delete-account").click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("#signin-link")).toBeVisible();
+  expect((await page.request.get("/api/me/export")).status()).toBe(401);
+});
+
+test("the footer and the sign-in form link the privacy page", async ({
+  page,
+}) => {
+  await page.goto("/login");
+  await expect(page.locator("#login-privacy")).toHaveAttribute(
+    "href",
+    "/privacy",
+  );
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Privacy" })
+    .click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(
+    page.getByRole("heading", { name: "Your rights" }),
+  ).toBeVisible();
+});

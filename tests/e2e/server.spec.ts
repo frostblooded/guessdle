@@ -13,6 +13,7 @@ const SERVED = [
   ["/create", "text/html"],
   ["/my-games", "text/html"],
   ["/friends", "text/html"],
+  ["/privacy", "text/html"],
   ["/party", "text/html"],
   ["/party/ABCD", "text/html"],
   ["/favicon.ico", "image/x-icon"],

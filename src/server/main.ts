@@ -7,6 +7,7 @@ import { mailConfigFromEnv } from "./mailer.ts";
 import { migrate } from "./migrate.ts";
 import { rateLimitFromEnv } from "./rate-limit.ts";
 import { sweepParties } from "./parties.ts";
+import { expireEmailInvites } from "./friends.ts";
 import { uploadRefs } from "./upload-refs.ts";
 
 export const MIGRATIONS_DIR = join(import.meta.dirname, "../../db/migrations");
@@ -46,6 +47,9 @@ if (import.meta.main) {
   setInterval(() => {
     sweepParties(pool, new Date()).catch((err: unknown) =>
       console.error("Party sweep failed", err),
+    );
+    expireEmailInvites(pool, new Date()).catch((err: unknown) =>
+      console.error("Friend invite sweep failed", err),
     );
   }, 3600_000).unref();
   const mail = mailConfigFromEnv(process.env);

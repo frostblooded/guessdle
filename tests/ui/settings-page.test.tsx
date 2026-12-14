@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, it, vi } from "vitest";
 import type { MailSettings } from "../../src/game/mail-settings.ts";
+import { gamesWarning } from "../../src/routes/settings-data.tsx";
 import { SettingsPage } from "../../src/routes/settings-page.tsx";
 
 const json = (status: number, body: unknown): Response =>
@@ -22,15 +29,26 @@ const ON: MailSettings = {
 };
 
 // Stores what PUT sends, or answers it with `putStatus`
-function fakeServer(start: MailSettings, putStatus: number = 200) {
+function fakeServer(
+  start: MailSettings,
+  putStatus: number = 200,
+  deleteStatus: number = 200,
+) {
   let stored = start;
   const puts: unknown[] = [];
   const fetch = vi.fn(
     async (url: string, init?: RequestInit): Promise<Response> => {
-      if (url === "/api/me") {
+      if (url === "/api/me" && init?.method !== "DELETE") {
         return json(200, {
           user: { name: "Ann", email: "ann@x.test", admin: false },
         });
+      }
+      if (url === "/api/my-games") {
+        return json(200, [{ slug: "a" }, { slug: "b" }]);
+      }
+      if (url === "/api/me" && init?.method === "DELETE") {
+        puts.push("DELETE /api/me");
+        return json(deleteStatus, deleteStatus === 200 ? { ok: true } : {});
       }
       if (url === "/api/settings/mail") {
         if (init?.method === "PUT") {
@@ -131,5 +149,32 @@ describe("SettingsPage", () => {
     );
     await screen.findByText(/could not save your settings/i);
     assert.equal(toggle(/^approved/i).getAttribute("aria-checked"), "true");
+  });
+
+  it("links the data export and warns how many games an account delete takes", async () => {
+    const calls = fakeServer(ON, 200, 500);
+    renderSettings();
+    const link = await screen.findByRole("link", { name: /download my data/i });
+    assert.equal(link.getAttribute("href"), "/api/me/export");
+    await userEvent.click(
+      screen.getByRole("button", { name: /delete my account/i }),
+    );
+    const dialog = await screen.findByRole("alertdialog");
+    await waitFor(() =>
+      assert.match(dialog.textContent ?? "", /your 2 games are deleted too/i),
+    );
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: /delete my account/i }),
+    );
+    await screen.findByText(/./, { selector: "#delete-account-error" });
+    assert.deepEqual(calls, ["DELETE /api/me"]);
+  });
+});
+
+describe("gamesWarning", () => {
+  it("names the count, or says none were made", () => {
+    assert.match(gamesWarning(1), /your game is deleted too/i);
+    assert.match(gamesWarning(0), /not made any games/i);
+    assert.match(gamesWarning(undefined), /every game you made/i);
   });
 });

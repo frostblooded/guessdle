@@ -9,6 +9,7 @@ export const RESERVED_SLUGS: readonly string[] = [
   "my-games",
   "settings",
   "friends",
+  "privacy",
   "create",
   "uploads",
   "dist",
