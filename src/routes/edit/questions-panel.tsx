@@ -168,7 +168,7 @@ export function QuestionsPanel({
                 alt=""
               />
             )}
-            <span className="question-prompt min-w-0 flex-1 truncate font-medium">
+            <span className="question-prompt min-w-0 flex-1 truncate font-normal">
               {question.name}
             </span>
             <Button
@@ -220,7 +220,7 @@ export function QuestionsPanel({
               />
             </div>
             <div className="space-y-2">
-              <p className="text-sm font-medium">Picture (optional)</p>
+              <p className="text-sm font-bold">Picture (optional)</p>
               {draft.photo && (
                 <img
                   id="question-photo-preview"
@@ -249,7 +249,7 @@ export function QuestionsPanel({
               </div>
             </div>
             <fieldset className="space-y-2">
-              <legend className="mb-2 text-sm font-medium">Answer type</legend>
+              <legend className="mb-2 text-sm font-bold">Answer type</legend>
               <div className="flex flex-wrap gap-4">
                 {(
                   [
@@ -273,7 +273,7 @@ export function QuestionsPanel({
             </fieldset>
             {draft.type === "choice" ? (
               <fieldset id="question-options" className="space-y-2">
-                <legend className="mb-2 text-sm font-medium">
+                <legend className="mb-2 text-sm font-bold">
                   Options (mark the right one)
                 </legend>
                 {draft.options.map((option, i) => (

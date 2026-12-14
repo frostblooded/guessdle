@@ -59,7 +59,7 @@ export function QueuePanel({ active }: { active: boolean }) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold">Games waiting for approval</h2>
+      <h2 className="text-lg font-bold">Games waiting for approval</h2>
       <Alert
         id="queue-message"
         variant="warn"
@@ -86,7 +86,7 @@ export function QueuePanel({ active }: { active: boolean }) {
             return (
               <TableRow key={game.slug} data-slug={game.slug}>
                 <TableCell>
-                  <Link className="queue-play font-medium" to={`/g/${slug}`}>
+                  <Link className="queue-play font-normal" to={`/g/${slug}`}>
                     {game.name}
                   </Link>
                 </TableCell>

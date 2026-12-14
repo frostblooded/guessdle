@@ -18,7 +18,7 @@ export function FriendResults({
               </span>
               {row.name}
             </span>
-            <span className="shrink-0 text-right font-semibold tabular-nums">
+            <span className="shrink-0 text-right font-bold tabular-nums">
               {row.result}
             </span>
           </li>

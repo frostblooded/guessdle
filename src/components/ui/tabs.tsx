@@ -31,7 +31,7 @@ export function TabsTrigger({
       id={`tab-${value}`}
       aria-controls={panelId}
       className={cn(
-        "inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded-md bg-muted px-1 text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm sm:px-4 sm:text-sm",
+        "inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded-md bg-muted px-1 text-xs font-normal whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-card data-[state=active]:font-bold data-[state=active]:text-foreground sm:px-4 sm:text-sm",
         className,
       )}
       {...props}

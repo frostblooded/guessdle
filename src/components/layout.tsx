@@ -12,7 +12,7 @@ function TilesMark() {
   return (
     <svg className="brand-mark size-7" viewBox="0 0 64 64" aria-hidden="true">
       <rect
-        className="fill-primary"
+        className="fill-correct"
         x="1"
         y="1"
         width="29"
@@ -20,7 +20,7 @@ function TilesMark() {
         rx="5"
       />
       <rect
-        className="fill-primary/70"
+        className="fill-partial"
         x="34"
         y="1"
         width="29"
@@ -28,29 +28,22 @@ function TilesMark() {
         rx="5"
       />
       <rect
-        className="fill-primary/45"
+        className="fill-incorrect"
         x="1"
         y="34"
         width="29"
         height="29"
         rx="5"
       />
-      <rect
-        className="fill-primary"
-        x="34"
-        y="34"
-        width="29"
-        height="29"
-        rx="5"
-      />
+      <rect className="fill-tile" x="34" y="34" width="29" height="29" rx="5" />
       <path
-        className="stroke-primary-foreground"
+        className="stroke-tile-foreground"
         d="M44.4 45.6a4.3 4.3 0 1 1 6.6 3.6c-1.5 1-2.5 1.8-2.5 3.4v.3"
         fill="none"
         strokeWidth="3.8"
         strokeLinecap="round"
       />
-      <circle className="fill-primary-foreground" cx="48.5" cy="57.6" r="2.2" />
+      <circle className="fill-tile-foreground" cx="48.5" cy="57.6" r="2.2" />
     </svg>
   );
 }
@@ -105,7 +98,7 @@ function Header() {
             aria-current={current("/how-to-play")}
             className={cn(
               buttonVariants({ variant: "ghost", size: "icon" }),
-              "size-9 aria-[current=page]:bg-secondary md:hidden",
+              "size-9 aria-[current=page]:bg-muted md:hidden",
             )}
           >
             <CircleHelp aria-hidden="true" />

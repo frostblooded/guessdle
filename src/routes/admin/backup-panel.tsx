@@ -56,11 +56,11 @@ export function BackupPanel({ active }: { active: boolean }) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold">Backups</h2>
+      <h2 className="text-lg font-bold">Backups</h2>
       <p
         id="backup-status"
         className={cn(
-          "backup-status rounded-lg px-4 py-3 text-sm font-medium empty:hidden",
+          "backup-status rounded-lg px-4 py-3 text-sm font-normal empty:hidden",
           shown?.state === "ok"
             ? "bg-success-bg text-success"
             : "bg-error-bg text-error",

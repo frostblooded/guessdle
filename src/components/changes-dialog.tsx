@@ -55,7 +55,7 @@ function Values({
 function Field({ field, added }: { field: FieldChange; added: boolean }) {
   return (
     <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:gap-3">
-      <dt className="font-semibold break-words">{field.label}</dt>
+      <dt className="font-bold break-words">{field.label}</dt>
       <dd className="flex flex-wrap items-center gap-x-2 gap-y-1 break-words">
         {!added && (
           <>
@@ -78,7 +78,7 @@ function ChangeList({ changes }: { changes: Change[] }) {
     <div className="grid gap-5">
       {sections.map((section) => (
         <section key={section} className="grid gap-3">
-          <h3 className="text-lg font-semibold">{section}</h3>
+          <h3 className="text-lg font-bold">{section}</h3>
           <ul className="grid gap-3">
             {changes
               .filter((c) => c.section === section)
@@ -87,7 +87,7 @@ function ChangeList({ changes }: { changes: Change[] }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline">{KIND_LABELS[change.kind]}</Badge>
                     <span
-                      className={`font-medium break-words ${change.kind === "removed" ? "line-through" : ""}`}
+                      className={`font-normal break-words ${change.kind === "removed" ? "line-through" : ""}`}
                     >
                       {change.subject}
                     </span>

@@ -21,7 +21,7 @@ export function SequenceView({
   const current = picked?.at === unlocked ? picked.n : unlocked;
   return (
     <div id="sequence-view" className="mb-6 flex flex-col items-center gap-3">
-      <div className="aspect-video w-full max-w-2xl overflow-hidden rounded-xl border bg-muted shadow-sm">
+      <div className="aspect-video w-full max-w-2xl overflow-hidden rounded-lg border bg-muted">
         <img
           id="sequence-current"
           key={current}
@@ -64,7 +64,7 @@ export function SequenceView({
       </div>
       <p
         id="sequence-tries"
-        className="text-sm font-medium text-muted-foreground"
+        className="text-sm font-normal text-muted-foreground"
       >
         {finished
           ? `${tries} ${tries === 1 ? "photo" : "photos"}`

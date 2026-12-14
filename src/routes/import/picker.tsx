@@ -211,7 +211,7 @@ export function Picker({ base, editHref }: { base: string; editHref: string }) {
           event.preventDefault();
           void read();
         }}
-        className="space-y-4 rounded-xl border bg-card p-4 sm:p-5"
+        className="space-y-4 rounded-lg border bg-card p-4 sm:p-5"
       >
         <div className="grid gap-4 sm:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_auto] sm:items-end">
           <div className="space-y-2">
@@ -253,7 +253,7 @@ export function Picker({ base, editHref }: { base: string; editHref: string }) {
           <div id="wiki-progress" role="status" className="space-y-2 text-sm">
             <p id="wiki-progress-text">{progressText(progress)}</p>
             {progress.total > 0 && (
-              <div className="h-2.5 overflow-hidden rounded-full border bg-secondary">
+              <div className="h-2.5 overflow-hidden rounded-full border bg-muted">
                 <div
                   className="h-full bg-primary transition-[width]"
                   style={{

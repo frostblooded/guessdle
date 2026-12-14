@@ -28,9 +28,9 @@ function Section({
   return (
     <section
       aria-labelledby={`${id}-heading`}
-      className="rounded-xl border bg-card p-4 shadow-sm sm:p-6"
+      className="rounded-lg border bg-card p-4 sm:p-6"
     >
-      <h2 id={`${id}-heading`} className="mb-3 text-lg font-semibold">
+      <h2 id={`${id}-heading`} className="mb-3 text-lg font-bold">
         {title}
       </h2>
       {children}
@@ -54,7 +54,7 @@ function People({
           key={friend.id}
           className="flex flex-wrap items-center justify-between gap-3 py-3"
         >
-          <span className="friend-name min-w-0 font-medium break-all">
+          <span className="friend-name min-w-0 font-normal break-all">
             {friend.name}
           </span>
           <span className="flex gap-2">{actions(friend)}</span>

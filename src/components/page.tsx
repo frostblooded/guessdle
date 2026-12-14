@@ -51,7 +51,7 @@ export function EmptyState({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       className={cn(
-        "empty-state rounded-xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground",
+        "empty-state rounded-lg border border-dashed px-4 py-10 text-center text-sm text-muted-foreground",
         className,
       )}
       {...props}
@@ -66,7 +66,7 @@ export function MessageCard({
   return (
     <section
       className={cn(
-        "auth-card mx-auto flex max-w-md flex-col items-center gap-4 rounded-xl border bg-card p-8 text-center shadow-sm",
+        "auth-card mx-auto flex max-w-md flex-col items-center gap-4 rounded-lg border bg-card p-6 text-center sm:p-8",
         className,
       )}
       {...props}

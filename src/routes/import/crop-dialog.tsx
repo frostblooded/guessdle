@@ -69,7 +69,11 @@ export function CropDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent id="wiki-crop" className="max-w-xl shadow-2xl" dim={false}>
+      <DialogContent
+        id="wiki-crop"
+        className="max-w-xl shadow-float"
+        dim={false}
+      >
         <DialogTitle className="pr-8 text-xl">
           Edit picture of {name}
         </DialogTitle>

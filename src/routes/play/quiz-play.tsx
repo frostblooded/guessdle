@@ -43,7 +43,7 @@ export function Question({
       )}
       <h2
         id="quiz-prompt"
-        className="text-xl font-semibold [overflow-wrap:anywhere]"
+        className="text-xl font-bold [overflow-wrap:anywhere]"
       >
         {question.prompt}
       </h2>
@@ -148,7 +148,7 @@ function Review({
                     : "border-l-incorrect",
               )}
             >
-              <p className="font-semibold [overflow-wrap:anywhere]">
+              <p className="font-bold [overflow-wrap:anywhere]">
                 {i + 1}. {item.prompt}
               </p>
               <p className="text-sm">

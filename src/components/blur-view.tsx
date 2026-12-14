@@ -24,7 +24,7 @@ export function BlurView({
   const src = whole ?? boardUrl(shown);
   return (
     <div id="blur-view" className="mb-6 flex flex-col items-center gap-3">
-      <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-xl border bg-muted shadow-sm">
+      <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-lg border bg-muted">
         <img
           id="blur-current"
           key={src}
@@ -38,7 +38,7 @@ export function BlurView({
         />
         {children}
       </div>
-      <p id="blur-tries" className="text-sm font-medium text-muted-foreground">
+      <p id="blur-tries" className="text-sm font-normal text-muted-foreground">
         {finished
           ? `${tries} ${tries === 1 ? "try" : "tries"}`
           : `${shown} of ${CELLS} squares clear · ${left} ${left === 1 ? "try" : "tries"} left`}
@@ -62,16 +62,16 @@ export function BlurGuesses({ rows }: { rows: readonly GradedAttribute[][] }) {
             key={rows.length - i}
             className="animate-in flex items-center gap-3"
           >
-            <span className="guess-number w-16 shrink-0 text-right text-sm font-medium text-muted-foreground">
+            <span className="guess-number w-16 shrink-0 text-right text-sm font-normal text-muted-foreground">
               Guess {rows.length - i}
             </span>
             <div
               className={cn(
-                "guess-result-cell min-w-0 flex-1 rounded-lg px-3 py-2.5 text-center font-bold text-white",
+                "guess-result-cell min-w-0 flex-1 rounded-lg px-3 py-2.5 text-center font-bold text-tile-foreground",
                 right
                   ? "correct bg-correct"
                   : isSkipRow(row)
-                    ? "skipped border border-dashed bg-muted font-medium text-muted-foreground"
+                    ? "skipped border border-dashed bg-muted font-normal text-muted-foreground"
                     : "incorrect bg-incorrect",
               )}
             >

@@ -8,7 +8,7 @@ const alertVariants = cva("rounded-lg px-4 py-3 text-sm empty:hidden", {
       warn: "bg-warn-bg text-warn",
       error: "bg-error-bg text-error",
       success: "bg-success-bg text-success",
-      info: "bg-secondary text-foreground",
+      info: "bg-muted text-foreground",
     },
   },
   defaultVariants: { variant: "info" },

@@ -74,7 +74,7 @@ function SortableRow({
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={cn(
         "attr-row flex flex-wrap items-center gap-2 border-b bg-background pb-2 last:border-b-0 sm:border-b-0 sm:pb-0",
-        isDragging && "relative z-10 shadow-md",
+        isDragging && "relative z-10 shadow-float",
       )}
     >
       <button

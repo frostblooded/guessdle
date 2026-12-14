@@ -65,7 +65,7 @@ function PlaylistCard({ playlist }: { playlist: PlaylistSummary }) {
     <li>
       <Link
         to={playlistPath(playlist.id)}
-        className="playlist-card flex h-full flex-col gap-1.5 rounded-lg border-2 border-tile bg-card p-4 text-card-foreground no-underline transition-colors hover:bg-secondary"
+        className="playlist-card flex h-full flex-col gap-1.5 rounded-lg border bg-card p-4 text-card-foreground no-underline transition-colors hover:border-primary hover:bg-muted"
       >
         <span className="flex flex-wrap items-center gap-2">
           <strong className="text-lg tracking-wide break-words uppercase">
@@ -78,7 +78,7 @@ function PlaylistCard({ playlist }: { playlist: PlaylistSummary }) {
             {playlist.description}
           </span>
         )}
-        <span className="fine-print mt-auto text-xs font-medium text-muted-foreground">
+        <span className="fine-print mt-auto text-xs font-normal text-muted-foreground">
           {count(playlist.gameCount, "game")}
         </span>
       </Link>

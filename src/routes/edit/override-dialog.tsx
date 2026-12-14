@@ -91,7 +91,7 @@ export function OverrideDialog({
                 className={cn(
                   "override-choice flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
                   choice.id === pick &&
-                    "bg-primary/15 font-semibold hover:bg-primary/15",
+                    "bg-primary/15 font-bold hover:bg-primary/15",
                 )}
                 onClick={() => onPick(choice.id)}
                 onKeyDown={(event) => {

@@ -130,7 +130,7 @@ export function QuizPractice({ tutorial }: { tutorial: Tutorial }) {
         <>
           <p
             className={cn(
-              "practice-feedback border-l-4 pl-3 font-semibold",
+              "practice-feedback border-l-4 pl-3 font-bold",
               points >= 1
                 ? "border-l-correct"
                 : points > 0

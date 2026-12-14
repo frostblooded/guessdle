@@ -3,12 +3,12 @@ import type { ComponentProps } from "react";
 import { cn } from "../../lib/utils.ts";
 
 const badgeVariants = cva(
-  "badge inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
+  "badge inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap",
   {
     variants: {
       variant: {
         default: "border-transparent bg-primary text-primary-foreground",
-        secondary: "border-transparent bg-secondary text-foreground",
+        secondary: "border-transparent bg-muted text-foreground",
         outline: "text-foreground",
         success: "border-transparent bg-success-bg text-success",
         warn: "border-transparent bg-warn-bg text-warn",

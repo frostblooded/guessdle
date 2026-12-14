@@ -27,7 +27,7 @@ export function ShotsEditor({
   };
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium">Photos</p>
+      <p className="text-sm font-bold">Photos</p>
       <p className="text-sm text-muted-foreground">
         Players see photo 1 first and one more after each wrong guess or skip,
         so start hard and end easy.
@@ -82,7 +82,7 @@ export function ShotsEditor({
                 <div className="flex gap-1">
                   <label
                     htmlFor={input}
-                    className="cursor-pointer text-xs font-medium underline-offset-2 hover:underline"
+                    className="cursor-pointer text-xs font-normal underline-offset-2 hover:underline"
                   >
                     Replace
                   </label>

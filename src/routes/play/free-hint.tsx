@@ -32,11 +32,11 @@ export function FreeHintCard({
       />
       {hint ? (
         <div className="min-w-0 flex-1">
-          <p className="font-semibold">Free hint</p>
+          <p className="font-bold">Free hint</p>
           <p id="free-hint-text" className="break-words">
             {hint.attribute}:
             {hint.image ? null : (
-              <span className="font-semibold"> {shown(hint)}</span>
+              <span className="font-bold"> {shown(hint)}</span>
             )}
           </p>
           {hint.image && (
@@ -51,7 +51,7 @@ export function FreeHintCard({
       ) : (
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div>
-            <p className="font-semibold">You earned a free hint</p>
+            <p className="font-bold">You earned a free hint</p>
             <p className="text-sm text-muted-foreground">
               See the answer's value for a random attribute you have not matched
               yet. You get one per game.

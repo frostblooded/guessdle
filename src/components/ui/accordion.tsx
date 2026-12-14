@@ -12,7 +12,7 @@ export function AccordionItem({
   return (
     <Primitive.Item
       className={cn(
-        "rounded-xl border bg-card text-card-foreground shadow-sm",
+        "rounded-lg border bg-card text-card-foreground",
         className,
       )}
       {...props}
@@ -29,7 +29,7 @@ export function AccordionTrigger({
     <Primitive.Header className="flex">
       <Primitive.Trigger
         className={cn(
-          "group flex flex-1 cursor-pointer items-center justify-between gap-3 rounded-xl p-4 text-left text-lg font-semibold transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:px-6",
+          "group flex flex-1 cursor-pointer items-center justify-between gap-3 rounded-lg p-4 text-left text-lg font-bold transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:px-6",
           className,
         )}
         {...props}

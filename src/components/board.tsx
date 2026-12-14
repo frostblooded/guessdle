@@ -19,7 +19,7 @@ export function BoardRow({
   return (
     <div
       className={cn(
-        "row grid gap-1.5 [--photo:3rem] sm:gap-2 sm:[--photo:4.5rem]",
+        "row grid gap-1 [--photo:3rem] sm:gap-2 sm:[--photo:4.5rem]",
         className,
       )}
       style={{
@@ -34,14 +34,14 @@ export function BoardRow({
 }
 
 const tileBase =
-  "cell flex min-h-12 items-center justify-center rounded-lg px-1 py-1.5 text-center text-xs leading-tight font-semibold [overflow-wrap:anywhere] sm:min-h-16 sm:px-2 sm:text-base";
+  "cell flex min-h-12 items-center justify-center rounded-lg px-1 py-1.5 text-center text-xs leading-tight font-bold [overflow-wrap:anywhere] sm:min-h-16 sm:px-2 sm:text-base";
 
 export function TitleTile({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
         tileBase,
-        "min-h-0 bg-tile py-2 text-xs text-white sm:min-h-0",
+        "min-h-0 bg-tile py-2 text-xs text-tile-foreground sm:min-h-0",
         className,
       )}
       {...props}
@@ -90,7 +90,7 @@ export function GradeTile({
     <div
       className={cn(
         tileBase,
-        "guess-result-cell font-bold text-white",
+        "guess-result-cell font-bold text-tile-foreground",
         grade,
         TILE_COLORS[grade],
       )}
