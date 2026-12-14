@@ -72,9 +72,9 @@ export function ModeSwitch({
             type="button"
             aria-pressed={mode === option.mode}
             className={cn(
-              "cursor-pointer rounded px-2 py-1 font-medium transition-colors sm:px-3",
+              "cursor-pointer rounded px-2 py-1 font-normal transition-colors sm:px-3",
               mode === option.mode
-                ? "bg-card text-foreground shadow-xs"
+                ? "bg-card font-bold text-foreground"
                 : "text-muted-foreground hover:text-foreground",
             )}
             onClick={() => onChange(option.mode)}

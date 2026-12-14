@@ -24,7 +24,7 @@ export function Players({
   const live = view.round?.live === true ? view.round : null;
   return (
     <Card className="party-players-card my-6 p-4 sm:p-5">
-      <h2 id="players-title" className="mb-2 text-lg font-semibold">
+      <h2 id="players-title" className="mb-2 text-lg font-bold">
         Players
       </h2>
       <ol
@@ -43,7 +43,7 @@ export function Players({
               <span className="party-place row-span-2 font-bold text-muted-foreground">
                 {view.history.length > 0 ? ordinal(player.place) : ""}
               </span>
-              <span className="party-player-name font-semibold">
+              <span className="party-player-name font-bold">
                 {player.nickname}
                 {player.id === view.you?.playerId && (
                   <span className="text-sm font-normal text-muted-foreground">
@@ -65,7 +65,7 @@ export function Players({
                 <span
                   className={cn(
                     "party-player-detail col-start-2 text-sm text-muted-foreground",
-                    progress.solved && "solved font-semibold text-success",
+                    progress.solved && "solved font-bold text-success",
                   )}
                 >
                   {progressLabel(progress)}
@@ -141,7 +141,7 @@ function Round({ view, round }: { view: PartyView; round: FinishedRound }) {
           />
         )}
         <div>
-          <h3 className="font-semibold">Round {round.number}</h3>
+          <h3 className="font-bold">Round {round.number}</h3>
           {round.right === undefined ? (
             <p className="text-sm text-muted-foreground">
               The answer was {round.answer.name}
@@ -212,7 +212,7 @@ function Round({ view, round }: { view: PartyView; round: FinishedRound }) {
 export function History({ view }: { view: PartyView }) {
   return (
     <section id="history" aria-labelledby="history-title">
-      <h2 id="history-title" className="mb-3 text-lg font-semibold">
+      <h2 id="history-title" className="mb-3 text-lg font-bold">
         Finished rounds
       </h2>
       <div id="history-list">

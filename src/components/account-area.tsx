@@ -16,7 +16,7 @@ async function signOutAndLeave(): Promise<void> {
 }
 
 const menuItem =
-  "block w-full cursor-pointer rounded-md bg-card px-3 py-2 text-left text-sm text-foreground no-underline hover:bg-secondary";
+  "block w-full cursor-pointer rounded-md bg-card px-3 py-2 text-left text-sm text-foreground no-underline hover:bg-muted";
 
 function UserMenu({ user }: { user: AccountUser }) {
   const [open, setOpen] = useState(false);
@@ -51,7 +51,7 @@ function UserMenu({ user }: { user: AccountUser }) {
         <span
           id="account-avatar"
           aria-hidden="true"
-          className="relative grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-foreground"
+          className="relative grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground"
         >
           {(user.name[0] ?? "?").toUpperCase()}
           {user.friendRequests > 0 && (
@@ -71,7 +71,7 @@ function UserMenu({ user }: { user: AccountUser }) {
       <div
         id="user-menu-panel"
         hidden={!open}
-        className="menu absolute right-0 z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-lg border bg-card p-1 shadow-lg"
+        className="menu absolute right-0 z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-lg border bg-card p-1 shadow-float"
       >
         <p className="menu-label border-b px-3 py-2 text-xs text-muted-foreground">
           Signed in as{" "}

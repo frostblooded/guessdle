@@ -72,7 +72,7 @@ export function ResultBanner({
           {victory ? "The answer is " : "The answer was "}
           <span
             id={victory ? "victory-answer-name" : "give-up-answer-name"}
-            className="font-semibold"
+            className="font-bold"
           >
             {result.answer}
           </span>

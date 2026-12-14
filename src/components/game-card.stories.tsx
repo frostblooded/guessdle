@@ -38,7 +38,7 @@ export const WithSaveCorner: Story = {
       <Button
         variant="outline"
         size="icon"
-        className="size-9 rounded-full bg-card/90 shadow-sm"
+        className="size-9 rounded-full bg-card/90 shadow-float"
         aria-label="Save Birdle to a playlist"
       >
         <Bookmark aria-hidden="true" />

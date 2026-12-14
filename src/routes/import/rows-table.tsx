@@ -54,7 +54,7 @@ function Value({
     return (
       <span className="flex flex-wrap gap-1">
         {values!.map((v, i) => (
-          <span key={i} className="rounded border bg-secondary px-1.5">
+          <span key={i} className="rounded border bg-muted px-1.5">
             {v}
           </span>
         ))}
@@ -127,7 +127,7 @@ function Picture({
   const crop = cropOf(row, picks);
   if (!row.thumb || !crop) {
     return (
-      <span className="grid size-16 place-items-center rounded-md border border-dashed bg-secondary text-center text-[10px] text-muted-foreground">
+      <span className="grid size-16 place-items-center rounded-md border border-dashed bg-muted text-center text-[10px] text-muted-foreground">
         no picture
       </span>
     );
@@ -137,7 +137,7 @@ function Picture({
       type="button"
       onClick={onEdit}
       aria-label={`Edit picture of ${nameOf(row, picks)}`}
-      className="group relative block size-16 cursor-pointer overflow-hidden rounded-md bg-secondary bg-no-repeat"
+      className="group relative block size-16 cursor-pointer overflow-hidden rounded-md bg-muted bg-no-repeat"
       style={{
         backgroundImage: `url("${row.thumb}")`,
         backgroundSize: `${100 / crop.width}% ${100 / crop.height}%`,
@@ -276,7 +276,7 @@ export function RowsTable({
                   key={row.order}
                   className={cn(
                     "border-t align-top",
-                    bad.length > 0 && "bg-secondary/60 text-muted-foreground",
+                    bad.length > 0 && "bg-muted/60 text-muted-foreground",
                     on && "bg-success-bg",
                   )}
                 >
@@ -361,7 +361,7 @@ export function RowsTable({
                             <button
                               type="button"
                               aria-label={`Edit ${field} of ${name}`}
-                              className="-m-1 block w-full cursor-text rounded p-1 text-left hover:bg-secondary"
+                              className="-m-1 block w-full cursor-text rounded p-1 text-left hover:bg-muted"
                               onClick={() => setEditing(key)}
                             >
                               <Value row={row} field={field} picks={picks} />

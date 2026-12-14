@@ -61,7 +61,7 @@ export function PlaylistPage() {
                 A playlist by{" "}
                 <Link
                   id="playlist-owner"
-                  className="font-medium text-primary underline"
+                  className="font-normal text-primary underline"
                   to={profilePath(playlist.owner)}
                 >
                   {playlist.owner}

@@ -196,13 +196,13 @@ export function EntriesPanel({
                 aria-hidden="true"
               />
             )}
-            <span className="entry-name min-w-0 flex-1 truncate font-medium">
+            <span className="entry-name min-w-0 flex-1 truncate font-normal">
               {entry.name}
             </span>
             {isIncomplete(entry, kind, tries, formAttributes) && (
               <span
                 className={cn(
-                  "entry-missing shrink-0 text-sm font-medium",
+                  "entry-missing shrink-0 text-sm font-normal",
                   sequence ? "text-muted-foreground" : "text-error",
                 )}
               >
@@ -277,7 +277,7 @@ export function EntriesPanel({
             )}
             {blur && (
               <div className="space-y-2">
-                <p className="text-sm font-medium">Image</p>
+                <p className="text-sm font-bold">Image</p>
                 {draft.photo ? (
                   <BlurOrderEditor
                     src={draft.photo}

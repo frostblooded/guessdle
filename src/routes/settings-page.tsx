@@ -48,7 +48,7 @@ function Row({
   return (
     <li className="setting-row flex items-start justify-between gap-4 py-4">
       <div className="min-w-0 space-y-1">
-        <label htmlFor={id} className="font-medium">
+        <label htmlFor={id} className="font-bold">
           {label}
         </label>
         <p id={`${id}-hint`} className="text-sm text-muted-foreground">
@@ -109,9 +109,9 @@ export function SettingsPage() {
       )}
       <section
         aria-labelledby="mail-heading"
-        className="rounded-xl border bg-card p-4 shadow-sm sm:p-6"
+        className="rounded-lg border bg-card p-4 sm:p-6"
       >
-        <h2 id="mail-heading" className="text-lg font-semibold">
+        <h2 id="mail-heading" className="text-lg font-bold">
           Email notifications
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -150,9 +150,9 @@ export function SettingsPage() {
       {s && (
         <section
           aria-labelledby="friend-mail-heading"
-          className="mt-6 rounded-xl border bg-card p-4 shadow-sm sm:p-6"
+          className="mt-6 rounded-lg border bg-card p-4 sm:p-6"
         >
-          <h2 id="friend-mail-heading" className="text-lg font-semibold">
+          <h2 id="friend-mail-heading" className="text-lg font-bold">
             Friends
           </h2>
           <ul className="divide-y">

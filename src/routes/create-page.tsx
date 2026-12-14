@@ -113,7 +113,7 @@ function CreateForm() {
           </p>
         </div>
         <fieldset className="space-y-2">
-          <legend className="mb-2 text-sm font-medium">Game type</legend>
+          <legend className="mb-2 text-sm font-bold">Game type</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {KINDS.map((k) => (
               <label
@@ -130,7 +130,7 @@ function CreateForm() {
                   onChange={() => setKind(k.kind)}
                 />
                 <span className="space-y-1">
-                  <span className="block font-semibold">{k.title}</span>
+                  <span className="block font-bold">{k.title}</span>
                   <span className="block text-sm text-muted-foreground">
                     {k.text}
                   </span>

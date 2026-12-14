@@ -66,7 +66,7 @@ function AddGames({
         {found.map((card) => (
           <li
             key={card.slug}
-            className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-secondary"
+            className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-muted"
           >
             <span className="min-w-0 flex-1 truncate">{card.name}</span>
             <Button

@@ -19,7 +19,7 @@ export function QuizRound({
   const [answer, setAnswer] = useState<string | undefined>(undefined);
   return (
     <section id="round" aria-labelledby="round-title">
-      <h2 id="round-title" className="mb-3 text-lg font-semibold">
+      <h2 id="round-title" className="mb-3 text-lg font-bold">
         Question {round.number}
       </h2>
       <Card
@@ -44,7 +44,7 @@ export function QuizRound({
           </>
         ) : (
           <div id="result-banner" aria-live="polite" className="space-y-1">
-            <p className="font-semibold [overflow-wrap:anywhere]">
+            <p className="font-bold [overflow-wrap:anywhere]">
               {question.prompt}
             </p>
             <p>

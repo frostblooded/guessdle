@@ -12,8 +12,6 @@
   --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -27,6 +25,8 @@
   --color-partial: var(--partial);
   --color-incorrect: var(--incorrect);
   --color-tile: var(--tile);
+  --color-tile-foreground: var(--tile-foreground);
+  --shadow-float: 0 8px 24px var(--float-shadow);
   --color-error: var(--error);
   --color-error-bg: var(--error-bg);
   --color-warn: var(--warn);
@@ -49,34 +49,35 @@
   --background: light-dark(#ffffff, #141c1b);
   --foreground: light-dark(#1b2b2b, #e6eeec);
   --card: light-dark(#ffffff, #1b2624);
-  --secondary: light-dark(#eef2f2, #24312f);
   --muted: light-dark(#eef2f2, #24312f);
   --muted-foreground: light-dark(#4a5c5c, #a3b5b1);
   --accent: light-dark(#e3ebea, #24403a);
   --accent-foreground: light-dark(#1b3a3a, #d5f0e9);
   --border: light-dark(#d3dcdc, #2c3a37);
-  --input: light-dark(#7f9494, #4b5f5b);
+  --input: light-dark(#7f9494, #6a7f7a);
 
   /* Brand (dark slate gray, the old title tiles) */
   --primary: light-dark(#2f4f4f, #9fd3c7);
   --primary-foreground: light-dark(#ffffff, #10201c);
   --ring: light-dark(#2f4f4f, #9fd3c7);
-  --destructive: light-dark(#dc2626, #f87171);
-  --destructive-foreground: light-dark(#ffffff, #450a0a);
+  --destructive: light-dark(#a42323, #f08a80);
+  --destructive-foreground: light-dark(#ffffff, #2a0c0a);
 
   /* Messages: text on its own tint */
-  --error: light-dark(#b91c1c, #fca5a5);
-  --error-bg: light-dark(#fef2f2, #2a1215);
-  --warn: light-dark(#92400e, #fcd34d);
-  --warn-bg: light-dark(#fffbeb, #2a2210);
-  --success: light-dark(#166534, #86efac);
-  --success-bg: light-dark(#f0fdf4, #0f2a1a);
+  --error: light-dark(#a42323, #f5a49b);
+  --error-bg: light-dark(#f9eeec, #2a1513);
+  --warn: light-dark(#8a4700, #f0c070);
+  --warn-bg: light-dark(#fbf3e6, #2a2010);
+  --success: light-dark(#1d6630, #8fd6a0);
+  --success-bg: light-dark(#edf5ef, #10261a);
 
-  /* Game result tiles (white text on each) */
-  --correct: light-dark(#1e7a34, #1e6b34);
-  --partial: light-dark(#b35c00, #8f4a00);
-  --incorrect: light-dark(#c62828, #9b2323);
-  --tile: light-dark(#2f4f4f, #2c3a37);
+  /* Game result tiles: the same in both themes so shared screenshots match; grades differ in lightness for colour-blind players */
+  --correct: #1a6b33;
+  --partial: #b35c00;
+  --incorrect: #8b1c1c;
+  --tile: light-dark(#2f4f4f, #34504b);
+  --tile-foreground: #ffffff;
+  --float-shadow: light-dark(#10201c29, #00000080);
 }
 
 :root[data-theme="light"] {

@@ -48,7 +48,7 @@ function Row({ game, onError }: { game: Mine; onError: () => void }) {
     }
   };
   return (
-    <li className="mine-row flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border bg-card p-4 shadow-sm">
+    <li className="mine-row flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border bg-card p-4">
       <div className="min-w-0 flex-[1_1_14rem] space-y-1">
         <div className="flex flex-wrap items-center gap-2">
           <strong className="break-words">{game.name}</strong>

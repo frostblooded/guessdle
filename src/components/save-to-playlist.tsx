@@ -137,7 +137,7 @@ function SaveMenuBody({ slug }: { slug: string }) {
         >
           {playlists.map((playlist) => (
             <li key={playlist.id}>
-              <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 hover:bg-secondary">
+              <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 hover:bg-muted">
                 <input
                   type="checkbox"
                   className="size-4 accent-primary"
@@ -193,7 +193,7 @@ export function SaveButton({
         size={compact || iconOnly ? "icon" : "sm"}
         className={cn(
           "save-button",
-          compact && "size-9 rounded-full bg-card/90 shadow-sm",
+          compact && "size-9 rounded-full bg-card/90 shadow-float",
           iconOnly && "size-11 sm:size-10",
         )}
         aria-label={

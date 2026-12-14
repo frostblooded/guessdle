@@ -102,11 +102,11 @@ export function PracticeCard({
     >
       <div className="space-y-1">
         {label && (
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          <p className="text-xs font-bold tracking-wide text-muted-foreground uppercase">
             {label}
           </p>
         )}
-        <h2 className="text-xl font-semibold">{title}</h2>
+        <h2 className="text-xl font-bold">{title}</h2>
       </div>
       {children}
     </Card>

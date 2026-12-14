@@ -47,9 +47,9 @@ export function DataSection() {
   return (
     <section
       aria-labelledby="data-heading"
-      className="mt-6 rounded-xl border bg-card p-4 shadow-sm sm:p-6"
+      className="mt-6 rounded-lg border bg-card p-4 sm:p-6"
     >
-      <h2 id="data-heading" className="text-lg font-semibold">
+      <h2 id="data-heading" className="text-lg font-bold">
         Your data
       </h2>
       <p className="text-sm text-muted-foreground">

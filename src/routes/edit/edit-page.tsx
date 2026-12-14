@@ -192,7 +192,7 @@ function Editor({
           <TabsContent value="details" selected={tab} asChild>
             <form
               id="details-form"
-              className="details-grid grid gap-6 rounded-xl border bg-card p-6 shadow-sm md:grid-cols-[2fr_1fr]"
+              className="details-grid grid gap-6 rounded-lg border bg-card p-4 sm:p-6 md:grid-cols-[2fr_1fr]"
               noValidate
               onSubmit={submitDetails}
             >
@@ -227,7 +227,7 @@ function Editor({
               </div>
               <div className="details-side space-y-4">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium">Cover image</p>
+                  <p className="text-sm font-bold">Cover image</p>
                   {saved.cover && (
                     <img
                       id="cover-preview"

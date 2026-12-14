@@ -24,7 +24,7 @@ export function GalleryPage() {
           <>
             New here?{" "}
             <Link
-              className="font-medium text-primary underline"
+              className="font-normal text-primary underline"
               to="/how-to-play"
             >
               How to play

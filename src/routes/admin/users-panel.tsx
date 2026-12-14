@@ -76,7 +76,7 @@ export function UsersPanel({ active }: { active: boolean }) {
   const admins = data.users.filter((user) => user.admin).length;
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold">Users</h2>
+      <h2 className="text-lg font-bold">Users</h2>
       <Alert
         id="users-message"
         variant="warn"
@@ -100,7 +100,7 @@ export function UsersPanel({ active }: { active: boolean }) {
         <tbody id="admin-users">
           {data.users.map((user) => (
             <TableRow key={user.id} data-email={user.email}>
-              <TableCell className="font-medium">{user.name}</TableCell>
+              <TableCell className="font-normal">{user.name}</TableCell>
               <TableCell
                 className="max-w-[10rem] truncate sm:max-w-none"
                 title={user.email}

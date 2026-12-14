@@ -83,7 +83,7 @@ function PictureRound({
       <p>{intro}</p>
       {view}
       {miss && (
-        <p className="practice-miss font-semibold">
+        <p className="practice-miss font-bold">
           Not {miss.name}. {afterMiss}
         </p>
       )}

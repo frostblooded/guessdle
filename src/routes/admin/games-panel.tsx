@@ -84,7 +84,7 @@ export function GamesPanel({ active }: { active: boolean }) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold">All games</h2>
+      <h2 className="text-lg font-bold">All games</h2>
       <div
         role="search"
         className="games-toolbar flex flex-wrap items-end gap-3"
@@ -154,7 +154,7 @@ export function GamesPanel({ active }: { active: boolean }) {
             <TableRow key={game.slug} data-slug={game.slug}>
               <TableCell>
                 <Link
-                  className="font-medium"
+                  className="font-normal"
                   to={`/g/${encodeURIComponent(game.slug)}`}
                 >
                   {game.name}

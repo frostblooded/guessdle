@@ -81,7 +81,7 @@ export function ImageValue({
 }) {
   return (
     <>
-      <p className="text-sm font-medium">{name} (picture, optional)</p>
+      <p className="text-sm font-bold">{name} (picture, optional)</p>
       {src && (
         <img
           id={`${id}-preview`}

@@ -17,7 +17,7 @@ export const Blur: Story = { args: { kind: "blur" } };
 export const Sequence: Story = { args: { kind: "sequence" } };
 export const InCardFooter: Story = {
   render: (args) => (
-    <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-medium text-muted-foreground">
+    <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-normal text-muted-foreground">
       <GameKindLabel {...args} />
       <span aria-hidden="true">·</span>
       <span>24 entries</span>

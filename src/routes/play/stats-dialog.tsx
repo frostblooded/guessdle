@@ -275,7 +275,7 @@ export function StatsDialog({
         <div className="flex flex-col gap-1 pr-8">
           <DialogTitle className="text-success">Congratulations!</DialogTitle>
           <DialogDescription className="text-base text-foreground">
-            You found <span className="font-semibold">{answer}</span>
+            You found <span className="font-bold">{answer}</span>
             {you ? ` in ${guessesWord(you.guesses)}.` : "."}
           </DialogDescription>
         </div>
