@@ -27,6 +27,7 @@ import {
 } from "./play-results.tsx";
 import { gameStaleTime, loadGame } from "./load-game.ts";
 import { GameHead, PlayActions, PlayStatus } from "./play-status.tsx";
+import { GiveUpDialog } from "./give-up-dialog.tsx";
 import { ResetDialog } from "./reset-dialog.tsx";
 import { ResultBanner } from "./result-banner.tsx";
 import { SelectList } from "./select-list.tsx";
@@ -44,6 +45,7 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
 
   const [guess, setGuess] = useState("");
   const [confirming, setConfirming] = useState(false);
+  const [givingUp, setGivingUp] = useState(false);
   const opener = useRef<HTMLButtonElement | null>(null);
   const modes = useGuessMode();
 
@@ -206,7 +208,10 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
                   aria-label="Give up"
                   title="Give up"
                   disabled={cannotPlay || loading}
-                  onClick={() => void session.giveUp()}
+                  onClick={(event) => {
+                    opener.current = event.currentTarget;
+                    setGivingUp(true);
+                  }}
                 >
                   <Flag aria-hidden="true" />
                 </Button>
@@ -259,6 +264,12 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
             thisTry={victory.thisTry}
           />
         )}
+        <GiveUpDialog
+          open={givingUp}
+          onOpenChange={setGivingUp}
+          onConfirm={() => void session.giveUp()}
+          opener={opener}
+        />
         <ResetDialog
           open={confirming}
           onOpenChange={setConfirming}

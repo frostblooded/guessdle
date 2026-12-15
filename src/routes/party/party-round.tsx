@@ -1,5 +1,5 @@
 import { endingOf } from "../../game/board.ts";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "../../components/ui/button.tsx";
 import { Card } from "../../components/ui/card.tsx";
 import { findEntryId, SKIP } from "../../game/game.ts";
@@ -9,6 +9,7 @@ import { SelectList } from "../play/select-list.tsx";
 import type { HintKind } from "../../game/free-hint.ts";
 import { FreeHintCard } from "../play/free-hint.tsx";
 import { AnswerImage, boardOf, PlayResults } from "../play/play-results.tsx";
+import { GiveUpDialog } from "../play/give-up-dialog.tsx";
 import { ResultBanner } from "../play/result-banner.tsx";
 import { guessesWord } from "../play/stats-dialog.tsx";
 
@@ -32,6 +33,8 @@ export function PartyRound({
   onNotice: (text: string | null) => void;
 }) {
   const [guess, setGuess] = useState("");
+  const [givingUp, setGivingUp] = useState(false);
+  const giveUpButton = useRef<HTMLButtonElement | null>(null);
   const modes = useGuessMode(view.game.guessMode);
   const ending = endingOf({
     won: mine.solved,
@@ -115,13 +118,21 @@ export function PartyRound({
           <div className="game-actions flex justify-end">
             <Button
               id="give-up-button"
+              ref={giveUpButton}
               variant="ghost"
               size="sm"
-              onClick={onGiveUp}
+              onClick={() => setGivingUp(true)}
             >
               Give up
             </Button>
           </div>
+          <GiveUpDialog
+            party
+            open={givingUp}
+            onOpenChange={setGivingUp}
+            onConfirm={onGiveUp}
+            opener={giveUpButton}
+          />
         </Card>
       )}
       {titles && !done && (

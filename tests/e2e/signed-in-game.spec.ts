@@ -6,6 +6,7 @@ import {
   signOutViaMenu,
   submitGuess,
   winGame,
+  giveUp,
 } from "./helpers.ts";
 
 // Each test is its own player, so stored games never collide
@@ -88,7 +89,7 @@ test("giving up is stored: the answer shows after a reload, reset clears it", as
   const answer = await findAnswerName(request);
   await stubLogin(page, newEmail());
   await page.goto("/g/petdle");
-  await page.locator("#give-up-button").click();
+  await giveUp(page);
   await expect(page.locator("#give-up-answer-name")).toHaveText(answer);
 
   await page.reload();
@@ -171,7 +172,7 @@ test("an account with progress keeps it and discards leftover local guesses", as
 test("an anonymous give-up is adopted on login", async ({ page, request }) => {
   const answer = await findAnswerName(request);
   await page.goto("/g/petdle");
-  await page.locator("#give-up-button").click();
+  await giveUp(page);
   await expect(page.locator("#give-up-answer-name")).toHaveText(answer);
 
   await stubLogin(page, newEmail());

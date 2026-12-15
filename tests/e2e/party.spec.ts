@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { giveUp } from "./helpers.ts";
 import { GUESS_DATA } from "./roster.ts";
 
 let counter = 0;
@@ -90,7 +91,7 @@ test("a host and a phone play a round, then the party ends on a podium", async (
   await expect(page.locator(".party-player", { hasText: "Bo" })).toContainText(
     "solved",
   );
-  await page.locator("#give-up-button").click();
+  await giveUp(page);
 
   // Round over: both see the result, Bo first with 2 points
   for (const p of [page, guest]) {

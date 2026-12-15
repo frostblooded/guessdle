@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { GUESS_DATA } from "./roster.ts";
-import { confirmReset, winGame } from "./helpers.ts";
+import { confirmReset, winGame, giveUp } from "./helpers.ts";
 
 let counter = 0;
 const newEmail = (): string =>
@@ -36,7 +36,7 @@ test("an anonymous player gives up on yesterday from the Past days list", async 
   await expect(page).toHaveURL(new RegExp(`/g/petdle/day/${yesterday}$`));
   await expect(page.locator("#game-lede")).toContainText(`Day ${yesterday}`);
   await expect(page.locator("#loading-state")).toBeHidden();
-  await page.locator("#give-up-button").click();
+  await giveUp(page);
   await expect(page.locator("#give-up-answer-name")).toHaveText(
     await answerOn(request, yesterday),
   );

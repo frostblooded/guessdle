@@ -5,6 +5,7 @@ import {
   findAnswerName,
   submitGuess,
   winGame,
+  giveUp,
 } from "./helpers.ts";
 
 // The browser's own (fake) clock; the server decides the Daily Answer's day
@@ -51,7 +52,7 @@ test("a correct guess shows the victory banner with the answer", async ({
 test("a win after giving up and resetting is not counted in the stats", async ({
   page,
 }) => {
-  await page.locator("#give-up-button").click();
+  await giveUp(page);
   await page.locator("#reset-button").click();
   await confirmReset(page);
   await submitGuess(page, answerName);
@@ -528,7 +529,7 @@ test.describe("give up", () => {
   }) => {
     await expect(resetButton(page)).toBeHidden();
     await submitGuess(page, wrongName);
-    await giveUpButton(page).click();
+    await giveUp(page);
 
     await expect(page.locator("#give-up-answer-name")).toHaveText(answerName);
     await expect(victory(page)).toHaveCount(0);
@@ -545,8 +546,28 @@ test.describe("give up", () => {
     ).toBeLessThan(2);
   });
 
-  test("works before any guess", async ({ page }) => {
+  test("asks first, and Cancel keeps playing", async ({ page }) => {
+    await submitGuess(page, wrongName);
     await giveUpButton(page).click();
+    const dialog = page.locator("#give-up-dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("Give up and see the answer?");
+
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(giveUpTitle(page)).toHaveCount(0);
+    await expect(input(page)).toBeVisible();
+    await expect(rows(page)).toHaveCount(1);
+    await expect(giveUpButton(page)).toBeFocused();
+
+    await page.reload();
+    await expect(page.locator("#loading-state")).toBeHidden();
+    await expect(giveUpTitle(page)).toHaveCount(0);
+    await expect(input(page)).toBeVisible();
+  });
+
+  test("works before any guess", async ({ page }) => {
+    await giveUp(page);
 
     await expect(page.locator("#give-up-answer-name")).toHaveText(answerName);
     await expect(rows(page)).toHaveCount(0);
@@ -556,7 +577,7 @@ test.describe("give up", () => {
     page,
   }) => {
     await submitGuess(page, wrongName);
-    await giveUpButton(page).click();
+    await giveUp(page);
     await expect(giveUpTitle(page)).toBeVisible();
 
     await page.reload();
@@ -570,14 +591,14 @@ test.describe("give up", () => {
 
   test("a failed request changes nothing", async ({ page }) => {
     await page.route("**/api/games/petdle/give-up", (route) => route.abort());
-    await giveUpButton(page).click();
+    await giveUp(page);
 
     await expect(giveUpTitle(page)).toHaveCount(0);
     await expect(input(page)).toBeVisible();
     await expect(resetButton(page)).toBeHidden();
 
     await page.unroute("**/api/games/petdle/give-up");
-    await giveUpButton(page).click();
+    await giveUp(page);
     await expect(giveUpTitle(page)).toBeVisible();
   });
 
@@ -591,7 +612,7 @@ test.describe("give up", () => {
         body: JSON.stringify({ error: "rate_limited" }),
       }),
     );
-    await giveUpButton(page).click();
+    await giveUp(page);
 
     await expect(giveUpTitle(page)).toHaveCount(0);
     await expect(giveUpButton(page)).toBeVisible();
@@ -605,7 +626,7 @@ test.describe("give up", () => {
   });
 
   test("the next day starts a fresh game", async ({ page }) => {
-    await giveUpButton(page).click();
+    await giveUp(page);
     await expect(giveUpTitle(page)).toBeVisible();
 
     await page.clock.setSystemTime(NEXT_DAY);
@@ -644,7 +665,7 @@ test.describe("reset", () => {
     page,
   }) => {
     await submitGuess(page, wrongName);
-    await giveUpButton(page).click();
+    await giveUp(page);
     await resetButton(page).click();
     await confirmReset(page);
 
@@ -677,7 +698,7 @@ test.describe("reset", () => {
 
   test("makes used pets guessable again", async ({ page }) => {
     await submitGuess(page, wrongName);
-    await giveUpButton(page).click();
+    await giveUp(page);
     await resetButton(page).click();
     await confirmReset(page);
 
@@ -793,7 +814,7 @@ test.describe("day rollover in an open tab", () => {
     await submitGuess(page, wrongName);
     await serverMovesToNextDay(page, "**/api/games/petdle/give-up");
 
-    await giveUpButton(page).click();
+    await giveUp(page);
 
     await expect(giveUpTitle(page)).toHaveCount(0);
     await expect(rows(page)).toHaveCount(0);
@@ -804,7 +825,7 @@ test.describe("day rollover in an open tab", () => {
   test("a reload on a later server day clears a finished game", async ({
     page,
   }) => {
-    await giveUpButton(page).click();
+    await giveUp(page);
     await expect(giveUpTitle(page)).toBeVisible();
 
     await serverMovesToNextDay(page, "**/api/games/petdle/give-up");
