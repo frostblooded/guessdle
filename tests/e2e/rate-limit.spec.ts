@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 import { GUESS_DATA } from "./roster.ts";
-import { findAnswerName, submitGuess } from "./helpers.ts";
+import { findAnswerName, submitGuess, giveUp } from "./helpers.ts";
 
 const MESSAGE =
   "Too many requests in a short time. Wait a minute, then try again.";
@@ -86,7 +86,7 @@ for (const [kind, respond] of [
     // The buttons work once the game has loaded
     await expect(page.locator("#loading-state")).toBeHidden();
     await page.route("**/api/games/petdle/give-up", respond);
-    await page.locator("#give-up-button").click();
+    await giveUp(page);
 
     await expect(notice(page)).toHaveText(MESSAGE);
     await expect(page.locator("#give-up-title")).toHaveCount(0);

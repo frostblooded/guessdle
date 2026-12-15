@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, it, vi } from "vitest";
@@ -138,6 +144,14 @@ function renderPlay(path: string = "/g/pets"): void {
 
 const input = (): HTMLInputElement =>
   screen.getByRole<HTMLInputElement>("combobox", { name: "Name" });
+const giveUp = async (): Promise<void> => {
+  await userEvent.click(screen.getByRole("button", { name: "Give up" }));
+  const dialog = await screen.findByRole("alertdialog");
+  await userEvent.click(
+    within(dialog).getByRole("button", { name: "Give up" }),
+  );
+};
+
 // Types a name and submits it, waiting until its graded row is on the board
 const guess = async (name: string): Promise<void> => {
   const before = document.querySelectorAll(".guess-result-row").length;
@@ -303,7 +317,7 @@ describe("PlayPage", () => {
     vi.stubGlobal("fetch", fakeServer());
     renderPlay();
     await screen.findByText(/No guesses yet/);
-    await userEvent.click(screen.getByRole("button", { name: "Give up" }));
+    await giveUp();
     await screen.findByText("Better luck tomorrow");
     assert.equal(screen.queryByRole("dialog"), null);
     assert.equal(screen.queryByRole("button", { name: "See stats" }), null);
@@ -329,11 +343,28 @@ describe("PlayPage", () => {
     assert.equal(guessRows().length, 0);
   });
 
+  it("give up asks first; Cancel keeps playing", async () => {
+    vi.stubGlobal("fetch", fakeServer());
+    renderPlay();
+    await screen.findByText(/No guesses yet/);
+    await guess("Bela");
+    const giveUpButton = screen.getByRole("button", { name: "Give up" });
+    await userEvent.click(giveUpButton);
+    const dialog = await screen.findByRole("alertdialog");
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Keep guessing" }),
+    );
+    await waitFor(() => assert.ok(!dialog.isConnected));
+    assert.equal(screen.queryByText("Better luck tomorrow"), null);
+    assert.equal(guessRows().length, 1);
+    await waitFor(() => assert.equal(document.activeElement, giveUpButton));
+  });
+
   it("giving up reveals the answer", async () => {
     vi.stubGlobal("fetch", fakeServer());
     renderPlay();
     await screen.findByText(/No guesses yet/);
-    await userEvent.click(screen.getByRole("button", { name: "Give up" }));
+    await giveUp();
     await screen.findByText("Better luck tomorrow");
     assert.equal(
       document.querySelector("#give-up-answer-name")!.textContent,
@@ -396,7 +427,7 @@ describe("PlayPage signed in", () => {
     );
     renderPlay();
     await screen.findByText(/No guesses yet/);
-    await userEvent.click(screen.getByRole("button", { name: "Give up" }));
+    await giveUp();
     await screen.findByText("Better luck tomorrow");
     assert.equal(
       document.querySelector("#give-up-answer-name")!.textContent,
