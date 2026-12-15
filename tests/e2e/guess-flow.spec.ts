@@ -553,7 +553,7 @@ test.describe("give up", () => {
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText("Give up and see the answer?");
 
-    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await dialog.getByRole("button", { name: "Keep guessing" }).click();
     await expect(dialog).toBeHidden();
     await expect(giveUpTitle(page)).toHaveCount(0);
     await expect(input(page)).toBeVisible();

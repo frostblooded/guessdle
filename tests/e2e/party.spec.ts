@@ -91,6 +91,12 @@ test("a host and a phone play a round, then the party ends on a podium", async (
   await expect(page.locator(".party-player", { hasText: "Bo" })).toContainText(
     "solved",
   );
+  await page.locator("#give-up-button").click();
+  await expect(page.locator("#give-up-dialog")).toContainText("this round");
+  await page.getByRole("button", { name: "Keep guessing" }).click();
+  await expect(page.locator("#give-up-dialog")).toBeHidden();
+  await expect(page.locator("#new-guess-input")).toBeVisible();
+  await expect(page.locator("#give-up-button")).toBeFocused();
   await giveUp(page);
 
   // Round over: both see the result, Bo first with 2 points

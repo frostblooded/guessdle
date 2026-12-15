@@ -8,6 +8,7 @@ import {
   AlertDialogFooter,
   AlertDialogTitle,
 } from "./ui/alert-dialog.tsx";
+import { buttonVariants } from "./ui/button.tsx";
 
 export function ConfirmDialog({
   id,
@@ -17,6 +18,7 @@ export function ConfirmDialog({
   opener,
   title,
   action,
+  cancel = "Cancel",
   children,
 }: {
   id: string;
@@ -26,6 +28,7 @@ export function ConfirmDialog({
   opener: RefObject<HTMLButtonElement | null>;
   title: string;
   action: string;
+  cancel?: string;
   children: ReactNode;
 }) {
   return (
@@ -42,8 +45,12 @@ export function ConfirmDialog({
         <AlertDialogTitle>{title}</AlertDialogTitle>
         <AlertDialogDescription>{children}</AlertDialogDescription>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction value="confirm" onClick={onConfirm}>
+          <AlertDialogCancel>{cancel}</AlertDialogCancel>
+          <AlertDialogAction
+            value="confirm"
+            className={buttonVariants({ variant: "destructive" })}
+            onClick={onConfirm}
+          >
             {action}
           </AlertDialogAction>
         </AlertDialogFooter>

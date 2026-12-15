@@ -144,7 +144,6 @@ function renderPlay(path: string = "/g/pets"): void {
 
 const input = (): HTMLInputElement =>
   screen.getByRole<HTMLInputElement>("combobox", { name: "Name" });
-// Types a name and submits it, waiting until its graded row is on the board
 const giveUp = async (): Promise<void> => {
   await userEvent.click(screen.getByRole("button", { name: "Give up" }));
   const dialog = await screen.findByRole("alertdialog");
@@ -153,6 +152,7 @@ const giveUp = async (): Promise<void> => {
   );
 };
 
+// Types a name and submits it, waiting until its graded row is on the board
 const guess = async (name: string): Promise<void> => {
   const before = document.querySelectorAll(".guess-result-row").length;
   await userEvent.clear(input());
@@ -352,7 +352,7 @@ describe("PlayPage", () => {
     await userEvent.click(giveUpButton);
     const dialog = await screen.findByRole("alertdialog");
     await userEvent.click(
-      within(dialog).getByRole("button", { name: "Cancel" }),
+      within(dialog).getByRole("button", { name: "Keep guessing" }),
     );
     await waitFor(() => assert.ok(!dialog.isConnected));
     assert.equal(screen.queryByText("Better luck tomorrow"), null);

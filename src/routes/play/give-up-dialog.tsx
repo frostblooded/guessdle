@@ -23,10 +23,11 @@ export function GiveUpDialog({
       opener={opener}
       title="Give up and see the answer?"
       action="Give up"
+      cancel="Keep guessing"
     >
       {party
         ? "You stop guessing this round and see the answer."
-        : "The answer is shown and this try ends. The stats only count your first attempt, so a later win will not change them."}
+        : "This try ends. Stats count only your first attempt."}
     </ConfirmDialog>
   );
 }

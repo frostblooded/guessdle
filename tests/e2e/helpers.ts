@@ -39,13 +39,14 @@ export async function signOutViaMenu(page: Page): Promise<void> {
   await page.locator("#logout-button").click();
 }
 
-// Accepts the "Reset today's guesses?" dialog
+// Clicks Give up and confirms the dialog
 export async function giveUp(page: Page): Promise<void> {
   await page.locator("#give-up-button").click();
   await page.locator("#give-up-dialog button[value=confirm]").click();
   await expect(page.locator("#give-up-dialog")).toBeHidden();
 }
 
+// Accepts the "Reset today's guesses?" dialog
 export async function confirmReset(page: Page): Promise<void> {
   await page.locator("#reset-dialog button[value=confirm]").click();
   await expect(page.locator("#reset-dialog")).toBeHidden();
