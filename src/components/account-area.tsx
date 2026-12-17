@@ -70,6 +70,7 @@ function UserMenu({ user }: { user: AccountUser }) {
       </button>
       <div
         id="user-menu-panel"
+        data-overlay
         hidden={!open}
         className="menu absolute right-0 z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl bg-card p-1 shadow-float"
       >
@@ -145,7 +146,7 @@ export function AccountArea() {
           className={buttonVariants({
             size: "sm",
             className:
-              "no-underline [--primary:var(--foreground)] [--primary-foreground:var(--band)] [--primary-lift:#00000040]",
+              "no-underline [--primary:var(--foreground)] [--primary-foreground:var(--band)] [--primary-lift:var(--ink-lift)]",
           })}
         >
           <span>

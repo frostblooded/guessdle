@@ -95,6 +95,7 @@ function DaySticker({ day }: { day: number }) {
       className="mr-2 inline-flex -rotate-6 flex-col items-center rounded-xl bg-sticker px-3.5 pt-1 pb-1.5 leading-none font-bold text-sticker-foreground shadow-lift [--lift:var(--sticker-lift)]"
     >
       <span className="text-xs sm:text-sm">Day</span>
+      <span className="sr-only"> </span>
       <span className="text-2xl tracking-tight sm:text-3xl">{day}</span>
     </span>
   );

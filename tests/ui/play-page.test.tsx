@@ -191,6 +191,14 @@ describe("PlayPage", () => {
     assert.equal(document.title, "Pets - Guessdle");
   });
 
+  it("shows the Day Number being played on the Day sticker", async () => {
+    vi.stubGlobal("fetch", fakeServer());
+    renderPlay();
+    await screen.findByRole("heading", { name: "Pets" });
+    const sticker = document.querySelector("#day-sticker");
+    assert.equal(sticker?.textContent, "Day 5");
+  });
+
   it("a wrong guess adds a graded row, newest first, and leaves the suggestions", async () => {
     vi.stubGlobal("fetch", fakeServer());
     renderPlay();

@@ -14,7 +14,7 @@ export function DialogContent({
   return (
     <Primitive.Portal>
       <Primitive.Overlay
-        className={cn("fixed inset-0 z-50", dim && "bg-[#1d2433]/55")}
+        className={cn("fixed inset-0 z-50", dim && "bg-scrim")}
       />
       <Primitive.Content
         className={cn(

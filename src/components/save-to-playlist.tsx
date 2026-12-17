@@ -189,7 +189,7 @@ export function SaveButton({
     <>
       <Button
         type="button"
-        variant={iconOnly ? "outline" : "outline"}
+        variant="outline"
         size={compact || iconOnly ? "icon" : "sm"}
         className={cn(
           "save-button",

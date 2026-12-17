@@ -27,8 +27,7 @@
   --color-partial-foreground: var(--partial-foreground);
   --color-incorrect: var(--incorrect);
   --color-incorrect-foreground: var(--incorrect-foreground);
-  --color-tile: var(--tile);
-  --color-tile-foreground: var(--tile-foreground);
+  --color-scrim: var(--scrim);
   --color-band: var(--band);
   --color-band-foreground: var(--band-foreground);
   --color-sticker: var(--sticker);
@@ -88,6 +87,8 @@
   --sticker: light-dark(#2f5fd0, #f4d23c);
   --sticker-foreground: light-dark(#ffffff, #1d2433);
   --sticker-lift: light-dark(#1f3f94, #c9a81e);
+  --scrim: #1d24338c;
+  --ink-lift: #00000040;
   --coral: #f0645a;
 
   --primary: light-dark(#2f5fd0, #3d68e6);
@@ -106,18 +107,16 @@
   --success: light-dark(#186b3b, #8fd6a0);
   --success-bg: light-dark(#e3f0de, #14291f);
 
-  /* Result tiles: green right, yellow close, red wrong (maintainer pick 2026-12-17). Lightness differs for colour-blind players */
-  --correct: #1f7f47;
+  /* Result tiles: green right, yellow close, red wrong (maintainer pick 2026-12-17). Dark green, mid red and light yellow differ in lightness for colour-blind players */
+  --correct: #145c33;
   --correct-foreground: #ffffff;
-  --correct-lift: #155c33;
+  --correct-lift: #0b3c20;
   --partial: #f4d23c;
   --partial-foreground: #1d2433;
   --partial-lift: #c9a81e;
-  --incorrect: #b8342b;
+  --incorrect: #c63d33;
   --incorrect-foreground: #ffffff;
   --incorrect-lift: #85231c;
-  --tile: var(--muted);
-  --tile-foreground: var(--muted-foreground);
   --float-shadow: light-dark(#1d243329, #00000080);
   --torn: polygon(
     0 0,
@@ -142,12 +141,6 @@
   );
 }
 
-/* The band's torn paper edge: on the header when the page has no band title, else under the title */
-@utility torn-edge {
-  clip-path: var(--torn);
-  padding-bottom: 14px;
-}
-
 @layer components {
   /* Inside the band the ink, the quiet text and the chips switch to the band's own */
   .site-header,
@@ -163,13 +156,25 @@
     color: var(--foreground);
   }
 
+  /* The band's torn paper edge: under the page title, or under the header when the page has no title. Painted on ::before so menus can hang out of the header */
   .site-header {
+    isolation: isolate;
+  }
+
+  .site-header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
     background: var(--band);
   }
 
   body:not(:has(.band-head)) .site-header {
-    clip-path: var(--torn);
     padding-bottom: 14px;
+  }
+
+  body:not(:has(.band-head)) .site-header::before {
+    clip-path: var(--torn);
   }
 
   .band-head {

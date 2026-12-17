@@ -12,7 +12,8 @@ import {
   type Play,
   type SubmitResult,
 } from "../../game/play.ts";
-import { browserFetch } from "../../lib/api.ts";
+import { useQueryClient } from "@tanstack/react-query";
+import { browserFetch, gameKey } from "../../lib/api.ts";
 import { resultOf, type Result } from "./result-banner.tsx";
 import { useFreeHint } from "./use-free-hint.ts";
 import { useVictoryStats } from "./use-victory-stats.ts";
@@ -44,6 +45,7 @@ export function usePlayBoard({
   signedIn: boolean;
   canOpen: boolean;
 }) {
+  const client = useQueryClient();
   const [rows, setRows] = useState<GradedAttribute[][]>([]);
   const [result, setResult] = useState<Result>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -86,7 +88,13 @@ export function usePlayBoard({
         day: pastDay,
         now,
         fetch: browserFetch,
-        onNewDay: clearBoard,
+        onNewDay: () => {
+          clearBoard();
+          void client.invalidateQueries({
+            queryKey: gameKey(slug),
+            exact: true,
+          });
+        },
         onAnswerChanged: () => setRestarted(true),
       });
       if (rateLimited) {

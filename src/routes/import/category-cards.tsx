@@ -58,7 +58,7 @@ export function CategoryCards({
               key={field}
               className={cn(
                 "grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 rounded-xl bg-card shadow-lift p-3",
-                on && "border-primary bg-muted",
+                on && "bg-muted ring-2 ring-primary",
                 full && !on && "opacity-60",
               )}
             >
