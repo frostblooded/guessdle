@@ -57,3 +57,4 @@ Result tiles are the same in both themes so shared screenshots match, and their 
 - Look at every change with `npm run shot`, in both themes, on phone and desktop, with a few guesses on the board.
 - `tests/e2e/theme.spec.ts` checks contrast (WCAG AA) in both themes for the header on the band and the main controls. It cannot see the band behind a `band-head` (painted on `::before`), so check text there by hand. Keep text at 4.5:1: blue on yellow needs the band's darker blue, and white on green, red or blue tiles keeps to the shades above.
 - The design canvas with every page mocked up: <https://claude.ai/artifact/XHa9QqNn9dSjSrmHHZbswS>.
+- The same system as a browsable design system artifact (tokens, fonts, brand book) for designs made outside the repo: <https://claude.ai/artifact/EtXjigzYHDuYHVSXkFZfgu>. This file and `src/styles.css` win if they differ.
