@@ -67,12 +67,12 @@ export function BlurGuesses({ rows }: { rows: readonly GradedAttribute[][] }) {
             </span>
             <div
               className={cn(
-                "guess-result-cell min-w-0 flex-1 rounded-lg px-3 py-2.5 text-center font-bold text-tile-foreground",
+                "guess-result-cell min-w-0 flex-1 rounded-xl px-3 py-2.5 text-center font-bold shadow-lift",
                 right
-                  ? "correct bg-correct"
+                  ? "correct bg-correct text-correct-foreground [--lift:var(--correct-lift)]"
                   : isSkipRow(row)
                     ? "skipped border border-dashed bg-muted font-normal text-muted-foreground"
-                    : "incorrect bg-incorrect",
+                    : "incorrect bg-incorrect text-incorrect-foreground [--lift:var(--incorrect-lift)]",
               )}
             >
               {String(cell.value)}

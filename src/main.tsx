@@ -4,8 +4,9 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import { App } from "./App.tsx";
 import { wipeLegacyState } from "./game/game-state.ts";
-import "@fontsource/courier-prime/400.css";
-import "@fontsource/courier-prime/700.css";
+import "@fontsource/fredoka/400.css";
+import "@fontsource/fredoka/500.css";
+import "@fontsource/fredoka/600.css";
 import "./styles.css";
 
 let legacyWiped = false;

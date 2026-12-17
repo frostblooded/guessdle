@@ -42,7 +42,7 @@ export function OwnProfilePage() {
   }
   return (
     <MessageCard className="items-stretch text-left">
-      <h1 className="text-page-title font-bold uppercase">Pick a username</h1>
+      <h1 className="text-page-title font-bold">Pick a username</h1>
       <p className="text-sm text-muted-foreground">
         Your profile shows your playlists and the games you made under it.
       </p>
@@ -63,12 +63,10 @@ function PlaylistCard({ playlist }: { playlist: PlaylistSummary }) {
     <li>
       <Link
         to={playlistPath(playlist.id)}
-        className="playlist-card flex h-full flex-col gap-1.5 rounded-lg border bg-card p-4 text-card-foreground no-underline transition-colors hover:border-primary hover:bg-muted"
+        className="playlist-card flex h-full flex-col gap-1.5 rounded-xl bg-card shadow-lift p-4 text-card-foreground no-underline transition-colors hover:bg-muted"
       >
         <span className="flex flex-wrap items-center gap-2">
-          <strong className="text-heading break-words uppercase">
-            {playlist.name}
-          </strong>
+          <strong className="text-heading break-words">{playlist.name}</strong>
           {!playlist.public && <Badge variant="outline">Private</Badge>}
         </span>
         {playlist.description && (
@@ -192,10 +190,7 @@ export function ProfilePage() {
       {data && (
         <div className="space-y-10">
           <section aria-labelledby="playlists-heading" className="space-y-4">
-            <h2
-              id="playlists-heading"
-              className="text-heading font-bold uppercase"
-            >
+            <h2 id="playlists-heading" className="text-heading font-bold">
               Playlists
             </h2>
             {data.playlists.length === 0 ? (
@@ -217,10 +212,7 @@ export function ProfilePage() {
           </section>
           {data.games.length > 0 && (
             <section aria-labelledby="games-heading" className="space-y-4">
-              <h2
-                id="games-heading"
-                className="text-heading font-bold uppercase"
-              >
+              <h2 id="games-heading" className="text-heading font-bold">
                 Games by {username}
               </h2>
               <GameGrid id="profile-games">

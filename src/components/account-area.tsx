@@ -70,8 +70,9 @@ function UserMenu({ user }: { user: AccountUser }) {
       </button>
       <div
         id="user-menu-panel"
+        data-overlay
         hidden={!open}
-        className="menu absolute right-0 z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-lg border bg-card p-1 shadow-float"
+        className="menu absolute right-0 z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl bg-card p-1 shadow-float"
       >
         <p className="menu-label border-b px-3 py-2 text-xs text-muted-foreground">
           Signed in as{" "}
@@ -142,7 +143,11 @@ export function AccountArea() {
         <Link
           id="signin-link"
           to="/login"
-          className={buttonVariants({ size: "sm", className: "no-underline" })}
+          className={buttonVariants({
+            size: "sm",
+            className:
+              "no-underline [--primary:var(--foreground)] [--primary-foreground:var(--band)] [--primary-lift:var(--ink-lift)]",
+          })}
         >
           <span>
             Sign in<span className="wide hidden sm:inline"> / Sign up</span>

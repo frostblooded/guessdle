@@ -5,7 +5,7 @@ export function FriendResults({
 }) {
   return (
     <figure id="friend-results" className="flex flex-col gap-2">
-      <figcaption className="text-sm font-bold uppercase">Friends</figcaption>
+      <figcaption className="text-sm font-bold">Friends</figcaption>
       <ol className="divide-y rounded-lg border">
         {rows.map((row, i) => (
           <li

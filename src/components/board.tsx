@@ -5,9 +5,11 @@ import type { BoardColumn, GradedAttribute } from "../game/game.ts";
 import { cn } from "../lib/utils.ts";
 
 export const TILE_COLORS: Record<string, string> = {
-  correct: "bg-correct",
-  "partially-correct": "bg-partial",
-  incorrect: "bg-incorrect",
+  correct: "bg-correct text-correct-foreground [--lift:var(--correct-lift)]",
+  "partially-correct":
+    "bg-partial text-partial-foreground [--lift:var(--partial-lift)]",
+  incorrect:
+    "bg-incorrect text-incorrect-foreground [--lift:var(--incorrect-lift)]",
 };
 
 export function BoardRow({
@@ -34,14 +36,14 @@ export function BoardRow({
 }
 
 const tileBase =
-  "cell flex min-h-12 items-center justify-center rounded-lg px-1 py-1.5 text-center text-xs leading-tight font-bold [overflow-wrap:anywhere] sm:min-h-16 sm:px-2 sm:text-base";
+  "cell mb-1 flex min-h-12 items-center justify-center rounded-lg px-1 py-1.5 text-center text-xs leading-tight font-bold shadow-lift [overflow-wrap:anywhere] sm:min-h-16 sm:rounded-xl sm:px-2 sm:text-base";
 
 export function TitleTile({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
         tileBase,
-        "min-h-0 bg-tile py-2 text-xs text-tile-foreground sm:min-h-0",
+        "mb-0 min-h-0 py-0 text-xs font-medium text-muted-foreground shadow-none sm:min-h-0 sm:text-sm",
         className,
       )}
       {...props}
@@ -67,7 +69,7 @@ export function TitleRow({ columns }: { columns: readonly BoardColumn[] }) {
 
 export function PhotoTile({ src }: { src: string }) {
   return (
-    <div className={cn(tileBase, "overflow-hidden bg-muted p-0 sm:p-0")}>
+    <div className={cn(tileBase, "overflow-hidden bg-card p-0 sm:p-0")}>
       {src && (
         <img
           className="aspect-square size-full object-cover"
@@ -90,7 +92,7 @@ export function GradeTile({
     <div
       className={cn(
         tileBase,
-        "guess-result-cell font-bold text-tile-foreground",
+        "guess-result-cell font-bold",
         grade,
         TILE_COLORS[grade],
       )}

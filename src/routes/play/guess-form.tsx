@@ -63,7 +63,7 @@ export function ModeSwitch({
         id="guess-mode"
         role="group"
         aria-labelledby="guess-mode-label"
-        className="inline-flex rounded-md border bg-muted p-0.5"
+        className="inline-flex gap-2"
       >
         {MODES.map((option) => (
           <button
@@ -72,10 +72,10 @@ export function ModeSwitch({
             type="button"
             aria-pressed={mode === option.mode}
             className={cn(
-              "cursor-pointer rounded px-2 py-1 font-normal transition-colors sm:px-3",
+              "cursor-pointer rounded-full px-3 py-1.5 font-medium transition-colors sm:px-4",
               mode === option.mode
-                ? "bg-card font-bold text-foreground"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-foreground text-background"
+                : "bg-card text-foreground shadow-lift hover:bg-muted",
             )}
             onClick={() => onChange(option.mode)}
           >
@@ -143,7 +143,7 @@ export function GuessForm({
             />
             <Button
               id="submit-new-guess-button"
-              className="h-11 px-5 font-bold uppercase"
+              className="h-12 px-6 text-base font-bold"
               disabled={disabled || busy}
               onClick={() => onSubmit(value)}
             >
@@ -153,7 +153,7 @@ export function GuessForm({
         ) : (
           <Button
             id="select-guess-button"
-            className="h-11 flex-1 font-bold"
+            className="h-12 flex-1 text-base font-bold"
             variant={modes.selecting ? "outline" : "default"}
             aria-expanded={modes.selecting}
             aria-controls="select-list"

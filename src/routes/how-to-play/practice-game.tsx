@@ -96,17 +96,15 @@ export function PracticeCard({
 }) {
   return (
     <Card
-      className="practice-step space-y-4 p-4 sm:p-6"
+      className="practice-step space-y-4 bg-transparent p-0 shadow-none"
       data-step={step}
       aria-live="polite"
     >
       <div className="space-y-1">
         {label && (
-          <p className="text-xs font-bold tracking-wide text-muted-foreground uppercase">
-            {label}
-          </p>
+          <p className="text-xs font-bold text-muted-foreground">{label}</p>
         )}
-        <h2 className="text-heading font-bold uppercase">{title}</h2>
+        <h2 className="text-heading font-bold">{title}</h2>
       </div>
       {children}
     </Card>

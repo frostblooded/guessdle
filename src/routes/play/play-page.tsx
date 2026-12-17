@@ -143,6 +143,7 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
     <>
       <GameHead
         title={playable?.name ?? "Guess today's answer"}
+        day={playable ? (pastDay ?? playable.today) : undefined}
         lede={
           playable &&
           pastDay !== undefined && (
@@ -187,7 +188,7 @@ function Game({ slug, day }: { slug: string; day: number | null }) {
             reveal={result?.photo}
           />
         )}
-        <Card className="play-card mb-6 flex flex-col gap-4 p-3 sm:p-5">
+        <Card className="play-card mb-6 flex flex-col gap-4 bg-transparent p-0 shadow-none">
           <GuessForm
             modes={modes}
             names={names}

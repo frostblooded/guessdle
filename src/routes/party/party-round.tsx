@@ -65,7 +65,7 @@ export function PartyRound({
 
   return (
     <section id="round" aria-labelledby="round-title">
-      <h2 id="round-title" className="mb-3 text-heading font-bold uppercase">
+      <h2 id="round-title" className="mb-3 text-heading font-bold">
         Round {round.number}
       </h2>
       <div id="result-banner" aria-live="polite">

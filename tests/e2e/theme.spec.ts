@@ -40,7 +40,7 @@ const background = (page: Page): Promise<string> =>
 
 const themeButton = (page: Page): Locator => page.locator("#theme-button");
 
-const LIGHT_BG = "rgb(255, 255, 255)";
+const LIGHT_BG = "rgb(246, 242, 230)";
 
 test.describe("dark OS preference, auto mode", () => {
   test.use({ colorScheme: "dark" });
@@ -258,16 +258,16 @@ test("a signed-in phone header keeps one row with an avatar-only account button"
   expect(Math.abs(box.y - theme.y)).toBeLessThanOrEqual(2);
 });
 
-test("the site uses the self-hosted typewriter font", async ({ page }) => {
+test("the site uses the self-hosted Fredoka font", async ({ page }) => {
   await page.goto("/");
   await page.locator("h1").waitFor();
   const font = await page.evaluate(async () => {
     await document.fonts.ready;
     return {
       family: getComputedStyle(document.body).fontFamily,
-      loaded: document.fonts.check('16px "Courier Prime"'),
+      loaded: document.fonts.check('16px "Fredoka"'),
     };
   });
-  expect(font.family).toMatch(/^"Courier Prime"/);
+  expect(font.family).toMatch(/^"?Fredoka"?/);
   expect(font.loaded).toBe(true);
 });

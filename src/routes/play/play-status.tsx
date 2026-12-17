@@ -88,21 +88,36 @@ export function PlayStatus({
   );
 }
 
+function DaySticker({ day }: { day: number }) {
+  return (
+    <span
+      id="day-sticker"
+      className="mr-2 inline-flex -rotate-6 flex-col items-center rounded-xl bg-sticker px-3.5 pt-1 pb-1.5 leading-none font-bold text-sticker-foreground shadow-lift [--lift:var(--sticker-lift)]"
+    >
+      <span className="text-xs sm:text-sm">Day</span>
+      <span className="sr-only"> </span>
+      <span className="text-2xl tracking-tight sm:text-3xl">{day}</span>
+    </span>
+  );
+}
+
 export function GameHead({
   title,
   lede,
   actions,
+  day,
 }: {
   title: ReactNode;
   lede?: ReactNode;
   actions: ReactNode;
+  day?: number | undefined;
 }) {
   return (
-    <div className="page-head mb-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
+    <div className="page-head band-head flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-6">
       <div className="min-w-0 space-y-1 text-center sm:text-left">
         <h1
           id="game-title"
-          className="text-page-title font-bold wrap-anywhere uppercase sm:text-game-title"
+          className="text-page-title font-bold wrap-anywhere sm:text-game-title"
         >
           {title}
         </h1>
@@ -112,6 +127,7 @@ export function GameHead({
         id="game-actions"
         className="flex flex-wrap items-center justify-center gap-2 sm:ml-auto sm:justify-end"
       >
+        {day !== undefined && <DaySticker day={day} />}
         {actions}
       </div>
     </div>
@@ -132,7 +148,7 @@ export function PlayActions({
   pastDays?: ReactNode;
 }) {
   const icon = buttonVariants({
-    variant: "ghost",
+    variant: "outline",
     size: "icon",
     className: "size-11 sm:size-10",
   });

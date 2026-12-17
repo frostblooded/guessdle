@@ -65,9 +65,7 @@ export function ResultBanner({
         />
       )}
       <div className="flex min-w-0 flex-col gap-1">
-        <strong className="text-3xl font-bold uppercase sm:text-5xl">
-          {title}
-        </strong>
+        <strong className="text-3xl font-bold sm:text-5xl">{title}</strong>
         <span className="break-words">
           {victory ? "The answer is " : "The answer was "}
           <span

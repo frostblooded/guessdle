@@ -109,9 +109,9 @@ export function SettingsPage() {
       )}
       <section
         aria-labelledby="mail-heading"
-        className="rounded-lg border bg-card p-4 sm:p-6"
+        className="rounded-xl bg-card shadow-lift p-4 sm:p-6"
       >
-        <h2 id="mail-heading" className="mb-1 text-heading font-bold uppercase">
+        <h2 id="mail-heading" className="mb-1 text-heading font-bold">
           Email notifications
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -150,12 +150,9 @@ export function SettingsPage() {
       {s && (
         <section
           aria-labelledby="friend-mail-heading"
-          className="mt-6 rounded-lg border bg-card p-4 sm:p-6"
+          className="mt-6 rounded-xl bg-card shadow-lift p-4 sm:p-6"
         >
-          <h2
-            id="friend-mail-heading"
-            className="mb-1 text-heading font-bold uppercase"
-          >
+          <h2 id="friend-mail-heading" className="mb-1 text-heading font-bold">
             Friends
           </h2>
           <ul className="divide-y">

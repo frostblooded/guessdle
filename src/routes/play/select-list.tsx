@@ -35,7 +35,7 @@ export function SelectList({
           {shown.length} of {entries.length}
         </span>
       </div>
-      <div className="max-h-[162px] overflow-y-auto rounded-lg border bg-card p-1 sm:max-h-[180px]">
+      <div className="max-h-[162px] overflow-y-auto rounded-xl p-1 pb-2 sm:max-h-[180px]">
         <ul aria-label="Entries" className={PICK_GRID}>
           {shown.map((entry) => (
             <li key={entry.id}>

@@ -68,9 +68,7 @@ function Gate({ signedIn }: { signedIn: boolean | null }) {
       )}
       {signedIn === false && (
         <div id="gate-signed-out" className="flex flex-col items-center gap-4">
-          <h1 className="text-page-title font-bold uppercase">
-            Sign in required
-          </h1>
+          <h1 className="text-page-title font-bold">Sign in required</h1>
           <p className="lede text-muted-foreground">
             The admin area is for signed-in administrators.
           </p>
@@ -81,9 +79,7 @@ function Gate({ signedIn }: { signedIn: boolean | null }) {
       )}
       {signedIn === true && (
         <div id="gate-forbidden" className="flex flex-col items-center gap-4">
-          <h1 className="text-page-title font-bold uppercase">
-            403: no access
-          </h1>
+          <h1 className="text-page-title font-bold">403: no access</h1>
           <p className="lede text-muted-foreground">
             Your account is not an administrator.
           </p>

@@ -35,10 +35,7 @@ export function CategoryCards({
   return (
     <section aria-labelledby="wiki-categories-title" className="space-y-3">
       <div className="space-y-1">
-        <h2
-          id="wiki-categories-title"
-          className="text-heading font-bold uppercase"
-        >
+        <h2 id="wiki-categories-title" className="text-heading font-bold">
           Categories
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -60,8 +57,8 @@ export function CategoryCards({
             <li
               key={field}
               className={cn(
-                "grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 rounded-lg border bg-card p-3",
-                on && "border-primary bg-muted",
+                "grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 rounded-xl bg-card shadow-lift p-3",
+                on && "bg-muted ring-2 ring-primary",
                 full && !on && "opacity-60",
               )}
             >

@@ -192,7 +192,7 @@ function Editor({
           <TabsContent value="details" selected={tab} asChild>
             <form
               id="details-form"
-              className="details-grid grid gap-6 rounded-lg border bg-card p-4 sm:p-6 md:grid-cols-[2fr_1fr]"
+              className="details-grid grid gap-6 rounded-xl bg-card shadow-lift p-4 sm:p-6 md:grid-cols-[2fr_1fr]"
               noValidate
               onSubmit={submitDetails}
             >

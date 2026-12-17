@@ -25,9 +25,7 @@ export function MaintenancePage({ forced }: { forced: boolean }) {
   const { data: user } = useMe();
   return (
     <MessageCard id="maintenance-page">
-      <h1 className="text-page-title font-bold uppercase">
-        Down for maintenance
-      </h1>
+      <h1 className="text-page-title font-bold">Down for maintenance</h1>
       <p className="lede text-muted-foreground">
         Guessdle is down for maintenance. Check back a bit later.
       </p>
