@@ -18,7 +18,7 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="space-y-3">
-      <h2 id={id} className="text-heading font-bold uppercase">
+      <h2 id={id} className="text-heading font-bold">
         {title}
       </h2>
       {children}

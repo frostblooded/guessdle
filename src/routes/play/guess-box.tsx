@@ -64,12 +64,12 @@ export function GuessBox({
             }
           },
         })}
-        className="h-11 text-base"
+        className="h-12 rounded-xl text-base"
       />
       <ul
         {...getMenuProps()}
         hidden={!open}
-        className="absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-lg border bg-card p-1 shadow-float"
+        className="absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-xl bg-card p-1 shadow-float"
       >
         {open &&
           items.map((name, index) => (

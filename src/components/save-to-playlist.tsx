@@ -189,11 +189,11 @@ export function SaveButton({
     <>
       <Button
         type="button"
-        variant={iconOnly ? "ghost" : "outline"}
+        variant={iconOnly ? "outline" : "outline"}
         size={compact || iconOnly ? "icon" : "sm"}
         className={cn(
           "save-button",
-          compact && "size-9 rounded-full bg-card/90 shadow-float",
+          compact && "size-9",
           iconOnly && "size-11 sm:size-10",
         )}
         aria-label={

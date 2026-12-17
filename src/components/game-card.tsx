@@ -83,7 +83,7 @@ export function GameCardItem({
       <Link
         to={`/g/${encodeURIComponent(card.slug)}`}
         className={cn(
-          "group flex h-full flex-col overflow-hidden rounded-lg border bg-card text-card-foreground no-underline transition-colors hover:border-primary hover:bg-muted",
+          "group flex h-full flex-col overflow-hidden rounded-xl bg-card text-card-foreground shadow-lift no-underline transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-muted",
           featured && "lg:flex-row",
         )}
       >
@@ -98,7 +98,7 @@ export function GameCardItem({
         >
           <h2
             className={cn(
-              "flex flex-wrap items-center gap-2 text-heading font-bold uppercase",
+              "flex flex-wrap items-center gap-2 text-heading font-bold",
               corner !== undefined && !banner && "pr-10",
             )}
           >

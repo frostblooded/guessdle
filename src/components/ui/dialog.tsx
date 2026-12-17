@@ -14,11 +14,11 @@ export function DialogContent({
   return (
     <Primitive.Portal>
       <Primitive.Overlay
-        className={cn("fixed inset-0 z-50", dim && "bg-black/50")}
+        className={cn("fixed inset-0 z-50", dim && "bg-[#1d2433]/55")}
       />
       <Primitive.Content
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-lg border bg-card p-5 shadow-float sm:p-6",
+          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-xl bg-card p-5 shadow-float sm:p-6",
           className,
         )}
         {...props}
@@ -41,7 +41,7 @@ export function DialogTitle({
 }: ComponentProps<typeof Primitive.Title>) {
   return (
     <Primitive.Title
-      className={cn("text-heading font-bold uppercase", className)}
+      className={cn("text-heading font-bold", className)}
       {...props}
     />
   );

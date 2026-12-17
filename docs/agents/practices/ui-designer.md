@@ -74,7 +74,7 @@ Default footer pattern already in `AlertDialogFooter`: `flex flex-col-reverse ga
 
 - Every block on a page shares one left edge (or one centre line for the centred game header). Check that cards, tables, tabs and button rows start at the same x; a 2-8 px offset is a finding.
 - Items in a row: `items-center` for controls, `items-baseline` for mixed text sizes on one line. Icons in buttons are centred by `buttonVariants`; custom icon wrappers must not add padding.
-- Rank with colour and weight before size: secondary text `text-muted-foreground`, not smaller-and-smaller sizes. Two weights (`font-normal`, `font-medium`/`font-semibold`) cover nearly everything; the typewriter face needs no extra weights.
+- Rank with colour and weight before size: secondary text `text-muted-foreground`, not smaller-and-smaller sizes. Two weights (`font-normal`, `font-medium`/`font-semibold`) cover nearly everything; Fredoka has 400, 500 and 600 (`font-bold` is 600); never ask for 700.
 - Text blocks max ~65 characters per line (`max-w-prose` or `max-w-xl`). Line height ~1.5 for body.
 - Hover changes colour only (5-10% lightness); it never changes size, border width or layout.
 - Every control has visible default, hover, focus-visible, active and disabled states; the global `:focus-visible` outline must not be removed.
@@ -131,7 +131,7 @@ Shoot `--sizes 320x640,phone,desktop`, light and dark, as guest and as the role 
 
 Page-specific:
 
-- **Play (game board):** guess input and board on the first phone screen; grid headers (dark slate) align with tile columns; tiles keep equal size and gaps when a long entry name wraps; feedback colours (`--correct`, `--partial`, `--incorrect`) read with white text in both themes and are not the only signal; the result/share area doesn't jump the layout.
+- **Play (game board):** guess input and board on the first phone screen; column titles (small quiet labels) align with tile columns; tiles keep equal size and gaps when a long entry name wraps; feedback tiles read in both themes (`correct` green and `incorrect` red with white text, `partial` yellow with ink text, each with its own lift) and colour is not the only signal; the result/share area doesn't jump the layout.
 - **Gallery (cards):** equal card heights per row, equal gaps both ways, titles truncate or clamp consistently, card actions at the same position on every card, 1 column at 320 px without overflow.
 - **Editor (tabs):** tab list fits or wraps/scrolls inside itself at 320 px; the active tab is clear in both themes (3:1); each tab's save/cancel row is in the same place on every tab; form fields share one width and label style.
 - **Admin tables:** table scrolls inside a wrapper, not the page; row actions are one consistent `sm` Cluster per row in the last column; destructive row actions are quiet and confirmed; headers align with cell content (numbers right-aligned).
@@ -170,3 +170,12 @@ Page-specific:
 - shadcn/ui, [Alert Dialog](https://ui.shadcn.com/docs/components/radix/alert-dialog)
 - OneRedOak, [claude-code-workflows design-review agent](https://raw.githubusercontent.com/OneRedOak/claude-code-workflows/main/design-review/design-review-agent.md)
 - wshobson, [ui-visual-validator agent (npm mirror)](https://cdn.jsdelivr.net/npm/rstack-agents@2.3.1/plugins/quality-testing/accessibility-compliance/agents/ui-visual-validator.md)
+
+## Paper cut and Night band (settled 2026-12-17)
+
+The maintainer picked the "Paper cut" look with the "Night band" dark theme and red wrong tiles; the spec is `docs/design-system.md` and every page was mocked up on the design canvas (https://claude.ai/artifact/XHa9QqNn9dSjSrmHHZbswS). When reviewing:
+
+- The band is the signature: yellow by day, indigo by night, torn at the bottom. Check it joins the header with no cream gap, spans the full width without sideways scroll, and tears once (on the title, or on the header when the page has no title).
+- Inside the band tokens switch (`foreground`, `muted-foreground`, `card`, `lift`, `primary`), so links and buttons there must still reach 4.5:1 on yellow and on indigo. Blue `#2f5fd0` text on yellow fails; the band's own `primary` is darker by day and yellow by night.
+- Depth is a solid lift edge, never a border plus blur. Nested lifted things (a lifted card full of lifted cards) look busy: lift the inner ones only.
+- The look is playful but the rules stay: one filled button per row, quiet risky actions, the game as the focus.

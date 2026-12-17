@@ -56,7 +56,7 @@ export function BackupPanel({ active }: { active: boolean }) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-heading font-bold uppercase">Backups</h2>
+      <h2 className="text-heading font-bold">Backups</h2>
       <p
         id="backup-status"
         className={cn(

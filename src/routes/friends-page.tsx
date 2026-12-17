@@ -28,12 +28,9 @@ function Section({
   return (
     <section
       aria-labelledby={`${id}-heading`}
-      className="rounded-lg border bg-card p-4 sm:p-6"
+      className="rounded-xl bg-card shadow-lift p-4 sm:p-6"
     >
-      <h2
-        id={`${id}-heading`}
-        className="mb-3 text-heading font-bold uppercase"
-      >
+      <h2 id={`${id}-heading`} className="mb-3 text-heading font-bold">
         {title}
       </h2>
       {children}

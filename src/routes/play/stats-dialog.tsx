@@ -34,7 +34,7 @@ export function BarChart({
   const max = Math.max(1, ...bars.map((bar) => bar.count));
   return (
     <figure id={id} className="flex flex-col gap-2">
-      <figcaption className="text-sm font-bold uppercase">{title}</figcaption>
+      <figcaption className="text-sm font-bold">{title}</figcaption>
       <ol className="flex flex-col gap-0.5">
         {bars.map((bar) => (
           <li
@@ -114,7 +114,7 @@ function Scores({
   return (
     <dl className="grid grid-cols-2 gap-3 text-center">
       <div className="rounded-lg bg-muted p-3">
-        <dt className="text-xs font-bold uppercase">Guesses</dt>
+        <dt className="text-xs font-bold">Guesses</dt>
         <dd id={`${id}-guesses`} className="text-3xl font-bold tabular-nums">
           {result.guesses}
         </dd>
@@ -125,7 +125,7 @@ function Scores({
         )}
       </div>
       <div className="rounded-lg bg-muted p-3">
-        <dt className="text-xs font-bold uppercase">Time</dt>
+        <dt className="text-xs font-bold">Time</dt>
         <dd id={`${id}-time`} className="text-3xl font-bold tabular-nums">
           {result.seconds === null ? "-" : formatSeconds(result.seconds)}
         </dd>
@@ -142,7 +142,7 @@ function Scores({
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-sm font-bold uppercase">{title}</h3>
+      <h3 className="text-sm font-bold">{title}</h3>
       {children}
     </section>
   );

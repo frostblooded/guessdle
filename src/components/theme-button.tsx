@@ -20,7 +20,7 @@ export function ThemeButton() {
   return (
     <Button
       id="theme-button"
-      variant="ghost"
+      variant="outline"
       size="sm"
       className="max-sm:size-9 max-sm:px-0"
       aria-label={`${themeLabel(mode)}. Click to change.`}

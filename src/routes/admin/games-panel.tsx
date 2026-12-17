@@ -84,7 +84,7 @@ export function GamesPanel({ active }: { active: boolean }) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-heading font-bold uppercase">All games</h2>
+      <h2 className="text-heading font-bold">All games</h2>
       <div
         role="search"
         className="games-toolbar flex flex-wrap items-end gap-3"

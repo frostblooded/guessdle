@@ -94,7 +94,7 @@ function Review({
   return (
     <div id="quiz-result" className="space-y-6">
       <Card className="items-center gap-2 p-6 text-center">
-        <p className="text-sm font-bold uppercase">Your score</p>
+        <p className="text-sm font-bold">Your score</p>
         <p id="quiz-score" className="text-4xl font-bold tabular-nums">
           {scoreText(result.score)} / {result.total}
         </p>

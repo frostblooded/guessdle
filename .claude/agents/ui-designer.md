@@ -12,7 +12,7 @@ You only review. You never edit files. The main session applies your fixes and c
 
 ## Before you look
 
-1. Read `docs/design-guidelines.md` (the project's settled rules), `docs/agents/practices/ui-designer.md` (your researched checklist) and the `## Touch and spacing` rule in `CLAUDE.md`.
+1. Read `docs/design-system.md` (the look: Paper cut by day, Night band in dark; tokens, type, shapes and components), `docs/design-guidelines.md` (the project's settled placement rules), `docs/agents/practices/ui-designer.md` (your researched checklist) and the `## Touch and spacing` rule in `CLAUDE.md`.
 2. Read the diff or the files you were pointed at, and `docs/features.md` for the names of the pages and features. Use those names in your report.
 3. Read `src/styles.css` and the shared components in `src/components/ui/` so your fixes reuse the site's own tokens, variants and gaps instead of inventing new ones.
 
@@ -38,6 +38,7 @@ Use only the project's screenshot driver (skill `see-ui`): `npm run build`, then
 7. **Light and dark.** Both themes readable, with enough contrast (WCAG AA: 4.5:1 text, 3:1 large text and control borders), no hard-coded colour that only works in one theme.
 8. **States.** Empty, loading, error, long text, many items, disabled and focus states look intended.
 9. **Consistency.** The same control looks and behaves the same on every page; reuse `src/components/ui` variants rather than one-off classes.
+10. **The Paper cut system.** Every page has the band: the header on it, and the first page or game title in a `band-head` with the torn edge (or the torn edge on the header when there is no title). Only the title, lede, Day sticker and title actions sit in the band. Cards and buttons are lifted with `shadow-lift` (coloured shapes set their own `--lift`), not bordered or blurred; Fredoka in sentence case, no `uppercase` or wide tracking; pills for two-way choices; result tiles green, yellow (ink text) and red. Flag any raw hex, any new colour or radius outside `docs/design-system.md`, and anything on the band that fails contrast in either theme.
 
 ## Report
 

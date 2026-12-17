@@ -89,7 +89,7 @@ function CreateForm() {
         </div>
         <div className="space-y-2">
           <Label htmlFor="game-slug">Web address</Label>
-          <div className="slug-row flex items-center rounded-md border border-input bg-muted focus-within:border-ring">
+          <div className="slug-row flex items-center overflow-hidden rounded-lg border-2 border-input bg-muted focus-within:border-ring">
             <span className="fine-print px-3 text-sm text-muted-foreground">
               /g/
             </span>
@@ -98,7 +98,7 @@ function CreateForm() {
               maxLength={MAX_SLUG}
               autoComplete="off"
               spellCheck={false}
-              className="rounded-l-none border-0 border-l shadow-none"
+              className="rounded-l-none border-0 border-l-2 shadow-none"
               aria-invalid={slugRefused || undefined}
               value={slug}
               onChange={(event) => {
@@ -118,7 +118,7 @@ function CreateForm() {
             {KINDS.map((k) => (
               <label
                 key={k.kind}
-                className="flex cursor-pointer gap-3 rounded-lg border p-3 has-[:checked]:border-primary has-[:checked]:bg-muted"
+                className="flex cursor-pointer gap-3 rounded-xl bg-card p-3 shadow-lift has-[:checked]:ring-2 has-[:checked]:ring-primary"
               >
                 <input
                   type="radio"

@@ -19,31 +19,24 @@ function TilesMark() {
         height="29"
         rx="5"
       />
+      <rect className="fill-coral" x="34" y="1" width="29" height="29" rx="5" />
+      <rect className="fill-card" x="1" y="34" width="29" height="29" rx="5" />
       <rect
-        className="fill-partial"
+        className="fill-primary"
         x="34"
-        y="1"
-        width="29"
-        height="29"
-        rx="5"
-      />
-      <rect
-        className="fill-incorrect"
-        x="1"
         y="34"
         width="29"
         height="29"
         rx="5"
       />
-      <rect className="fill-tile" x="34" y="34" width="29" height="29" rx="5" />
       <path
-        className="stroke-tile-foreground"
+        className="stroke-primary-foreground"
         d="M44.4 45.6a4.3 4.3 0 1 1 6.6 3.6c-1.5 1-2.5 1.8-2.5 3.4v.3"
         fill="none"
         strokeWidth="3.8"
         strokeLinecap="round"
       />
-      <circle className="fill-tile-foreground" cx="48.5" cy="57.6" r="2.2" />
+      <circle className="fill-primary-foreground" cx="48.5" cy="57.6" r="2.2" />
     </svg>
   );
 }
@@ -62,20 +55,21 @@ function useCurrent(): (to: string) => "page" | undefined {
 function Header() {
   const current = useCurrent();
   return (
-    <header className="site-header sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
+    <header className="site-header relative z-40">
       <a
         className="skip-link sr-only rounded-md bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
         href="#main"
+        data-overlay
       >
         Skip to content
       </a>
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-x-2 px-4 sm:gap-x-4 md:h-16">
         <Link
-          className="brand flex shrink-0 items-center gap-2 text-base font-bold sm:text-lg text-foreground no-underline"
+          className="brand flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight text-foreground no-underline sm:text-2xl"
           to="/"
         >
           <TilesMark />
-          <span className="uppercase sm:tracking-[0.06em]">Guessdle</span>
+          <span>Guessdle</span>
         </Link>
         <nav className="nav hidden gap-1 md:flex" aria-label="Main">
           {LINKS.map(([to, label]) => (
@@ -83,7 +77,7 @@ function Header() {
               key={to}
               to={to}
               aria-current={current(to)}
-              className="rounded-md bg-transparent px-3 py-1.5 text-sm lowercase text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline aria-[current=page]:font-bold aria-[current=page]:text-foreground aria-[current=page]:underline"
+              className="rounded-md bg-transparent px-3 py-1.5 text-base font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline aria-[current=page]:font-bold aria-[current=page]:text-foreground"
             >
               {label}
             </Link>
@@ -97,8 +91,8 @@ function Header() {
             title="How to play"
             aria-current={current("/how-to-play")}
             className={cn(
-              buttonVariants({ variant: "ghost", size: "icon" }),
-              "size-9 aria-[current=page]:bg-muted md:hidden",
+              buttonVariants({ variant: "outline", size: "icon" }),
+              "size-9 md:hidden",
             )}
           >
             <CircleHelp aria-hidden="true" />
@@ -120,7 +114,7 @@ function Footer() {
     ...(user ? [] : [["/login", "Sign in"] as const]),
   ];
   return (
-    <footer className="site-footer mt-auto border-t">
+    <footer className="site-footer mt-auto border-t-2 border-dashed">
       <div className="footer-inner mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>Guessdle: new games to guess every day.</p>
         <nav className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Footer">
@@ -129,7 +123,7 @@ function Footer() {
               key={to}
               to={to}
               aria-current={current(to)}
-              className="whitespace-nowrap lowercase text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
+              className="whitespace-nowrap text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
             >
               {label}
             </Link>
@@ -186,7 +180,7 @@ export function Layout({
       <Header />
       <main
         id="main"
-        className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-10"
+        className="site-main mx-auto w-full max-w-5xl flex-1 px-4 py-8 has-[.band-head]:pt-0 sm:py-10 sm:has-[.band-head]:pt-0"
       >
         <BanNotice />
         {legacyWiped && <ResetNotice />}

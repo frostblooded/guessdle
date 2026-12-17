@@ -18,7 +18,11 @@ export function PastDaysLink({
       id="past-days-link"
       className={buttonVariants(
         iconOnly
-          ? { variant: "ghost", size: "icon", className: "size-11 sm:size-10" }
+          ? {
+              variant: "outline",
+              size: "icon",
+              className: "size-11 sm:size-10",
+            }
           : { variant: "outline", size: "sm" },
       )}
       aria-label={iconOnly ? "Past days" : undefined}

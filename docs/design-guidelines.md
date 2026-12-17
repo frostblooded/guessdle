@@ -1,6 +1,6 @@
 # Design guidelines
 
-How to place and style UI in Guessdle. Every UI change follows these (CLAUDE.md "Working rules"). The look itself ("Classic, refined": typewriter font, big centred title, dark slate grid headers) stays as it is; these rules decide where things go and how much weight they get.
+How to place and style UI in Guessdle. Every UI change follows these (CLAUDE.md "Working rules"). The look itself is "Paper cut" by day and "Night band" in dark (picked 2026-12-17): its tokens, type and components are in `docs/design-system.md`. These rules decide where things go and how much weight they get; that file decides what they look like.
 
 ## Focus
 
@@ -28,7 +28,7 @@ The maintainer prefers fewer words on screen (settled 2026-12-14).
 - Secondary actions with a familiar symbol are icon buttons: edit (`Pencil`), save (`Bookmark`), past days (`CalendarDays`), host a party (`PartyPopper`), view game (`Eye`), share (`Share2`), reset (`RotateCcw`), give up (`Flag`), more (`Ellipsis`), close (`X`). Use lucide icons only, one icon per action across the whole site.
 - Use a text label (with or without an icon) only for the page's primary action, or when no clear icon exists for the action (if you need more than a few seconds to think of one, it has none).
 - Every icon-only button has an accessible name that says the action (`aria-label="Edit game"`, not "pencil") and a tooltip with the same words (`title`). Decorative icons next to text get `aria-hidden="true"`.
-- Icon buttons in a bar are borderless (`ghost`) unless they sit alone; the bar, not a box per icon, groups them.
+- Game and page actions on the band (past days, party, save, edit) are paper chips (`outline`, lifted). Risky round actions (give up, reset) stay quiet `ghost` icons in the round bar.
 
 ## Density
 

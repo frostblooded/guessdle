@@ -39,7 +39,7 @@ export function StatusBar({
   const view = (
     <Link
       id="view-link"
-      className={buttonVariants({ variant: "ghost", size: "icon" })}
+      className={buttonVariants({ variant: "outline", size: "icon" })}
       aria-label="View game"
       title="View game"
       to={`/g/${encodeURIComponent(details.slug)}`}

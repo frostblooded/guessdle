@@ -172,9 +172,7 @@ function Editor({ playlist }: { playlist: Playlist }) {
         </label>
       </Card>
       <Card className="grid gap-4 p-5">
-        <h2 className="text-heading font-bold uppercase">
-          Games ({games.length})
-        </h2>
+        <h2 className="text-heading font-bold">Games ({games.length})</h2>
         {games.length === 0 ? (
           <p className="text-sm text-muted-foreground">No games yet.</p>
         ) : (
@@ -292,9 +290,7 @@ export function PlaylistEditPage() {
   if (!query.data.own) {
     return (
       <MessageCard id="playlist-not-yours">
-        <h1 className="text-page-title font-bold uppercase">
-          Not your playlist
-        </h1>
+        <h1 className="text-page-title font-bold">Not your playlist</h1>
         <p className="text-muted-foreground">
           Only the player who made a playlist can change it.
         </p>

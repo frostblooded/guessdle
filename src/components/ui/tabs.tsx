@@ -11,7 +11,7 @@ export function TabsList({
   return (
     <Primitive.List
       className={cn(
-        "tabs flex w-full gap-1 overflow-x-auto rounded-lg bg-muted p-1 sm:inline-flex sm:w-auto",
+        "tabs flex w-full gap-2 overflow-x-auto px-0.5 pt-0.5 pb-1.5 sm:inline-flex sm:w-auto",
         className,
       )}
       {...props}
@@ -31,7 +31,7 @@ export function TabsTrigger({
       id={`tab-${value}`}
       aria-controls={panelId}
       className={cn(
-        "inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded-md bg-muted px-1 text-xs font-normal whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-card data-[state=active]:font-bold data-[state=active]:text-foreground sm:px-4 sm:text-sm",
+        "inline-flex h-9 flex-1 cursor-pointer items-center justify-center rounded-full bg-card px-2 text-xs font-medium whitespace-nowrap text-foreground shadow-lift transition-colors hover:bg-muted data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-none sm:px-4 sm:text-sm",
         className,
       )}
       {...props}

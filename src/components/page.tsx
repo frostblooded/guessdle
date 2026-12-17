@@ -17,15 +17,12 @@ export function PageHead({
   return (
     <div
       className={cn(
-        "page-head mb-6 flex flex-wrap items-start justify-between gap-x-4 gap-y-3",
-        centered && "mb-8 flex-col items-center text-center sm:mt-4",
+        "page-head band-head flex flex-wrap items-end justify-between gap-x-4 gap-y-3",
+        centered && "flex-col items-center text-center sm:pt-6",
       )}
     >
       <div className={cn("min-w-0 space-y-2", !centered && "flex-[1_1_12rem]")}>
-        <h1
-          id={titleId}
-          className="text-page-title font-bold wrap-anywhere uppercase"
-        >
+        <h1 id={titleId} className="text-page-title font-bold wrap-anywhere">
           {title}
         </h1>
         {lede && <div className="lede text-muted-foreground">{lede}</div>}
@@ -48,7 +45,7 @@ export function EmptyState({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       className={cn(
-        "empty-state rounded-lg border border-dashed px-4 py-10 text-center text-sm text-muted-foreground",
+        "empty-state rounded-xl border-2 border-dashed px-4 py-10 text-center text-sm text-muted-foreground",
         className,
       )}
       {...props}
@@ -63,7 +60,7 @@ export function MessageCard({
   return (
     <section
       className={cn(
-        "auth-card mx-auto flex max-w-md flex-col items-center gap-4 rounded-lg border bg-card p-6 text-center sm:p-8",
+        "auth-card mx-auto flex max-w-md flex-col items-center gap-4 rounded-xl bg-card p-6 shadow-lift text-center sm:p-8",
         className,
       )}
       {...props}

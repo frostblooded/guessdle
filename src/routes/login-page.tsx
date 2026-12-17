@@ -69,7 +69,7 @@ function SentPanel({
         id="sent-title"
         ref={focusOnMount}
         tabIndex={-1}
-        className="text-page-title font-bold uppercase outline-none"
+        className="text-page-title font-bold outline-none"
       >
         Check your email
       </h1>
@@ -145,7 +145,7 @@ function LoginForm() {
   return (
     <>
       <div id="login-intro" className="mb-6 space-y-2">
-        <h1 id="login-title" className="text-page-title font-bold uppercase">
+        <h1 id="login-title" className="text-page-title font-bold">
           Sign in or sign up
         </h1>
         <p className="lede text-muted-foreground">
@@ -229,9 +229,7 @@ export function LoginPage() {
           id="login-signed-in"
           className="auth-card space-y-4 p-6 text-center sm:p-8"
         >
-          <h1 className="text-page-title font-bold uppercase">
-            You are signed in
-          </h1>
+          <h1 className="text-page-title font-bold">You are signed in</h1>
           <p className="lede text-muted-foreground">
             Signed in as{" "}
             <strong id="signed-in-as" className="break-all text-foreground">

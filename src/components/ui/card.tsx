@@ -5,7 +5,7 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "rounded-lg border bg-card text-card-foreground",
+        "rounded-xl bg-card text-card-foreground shadow-lift",
         className,
       )}
       {...props}
@@ -23,12 +23,7 @@ export function CardHeader({ className, ...props }: ComponentProps<"div">) {
 }
 
 export function CardTitle({ className, ...props }: ComponentProps<"h2">) {
-  return (
-    <h2
-      className={cn("text-heading font-bold uppercase", className)}
-      {...props}
-    />
-  );
+  return <h2 className={cn("text-heading font-bold", className)} {...props} />;
 }
 
 export function CardDescription({ className, ...props }: ComponentProps<"p">) {

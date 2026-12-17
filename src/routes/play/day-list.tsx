@@ -10,13 +10,13 @@ import {
 
 const STATUS: Record<
   DayStatus,
-  { text: string; variant: "success" | "warn" | "error" | "outline" }
+  { text: string; variant: "success" | "warn" | "error" | "secondary" }
 > = {
   won: { text: "Won", variant: "success" },
   "gave-up": { text: "Gave up", variant: "error" },
   lost: { text: "Lost", variant: "error" },
   playing: { text: "In progress", variant: "warn" },
-  unplayed: { text: "Not played", variant: "outline" },
+  unplayed: { text: "Not played", variant: "secondary" },
 };
 
 export function DayList({
@@ -35,10 +35,10 @@ export function DayList({
           <Link
             id={`day-${day}`}
             to={dayPath(slug, day, today)}
-            className="day-row flex items-center gap-3 rounded-lg border bg-card px-4 py-2 no-underline sm:py-3 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="day-row flex items-center gap-3 rounded-xl bg-card shadow-lift px-4 py-2 no-underline sm:py-3 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-3">
-              <strong className="font-bold uppercase">
+              <strong className="font-bold">
                 {day === today ? "Today" : `Day ${day}`}
               </strong>
               <span className="text-xs whitespace-nowrap text-muted-foreground sm:text-sm">
