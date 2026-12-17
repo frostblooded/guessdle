@@ -143,6 +143,7 @@ try {
           isMobile: size.isMobile,
           hasTouch: size.isMobile,
           deviceScaleFactor: 2,
+          reducedMotion: "reduce",
           ...(values.video
             ? {
                 recordVideo: {
@@ -180,6 +181,11 @@ try {
           await page.locator(selector).first().click({ timeout: 5000 });
           await page.waitForLoadState("networkidle").catch(() => {});
         }
+        await page.evaluate(() =>
+          Promise.all(
+            document.getAnimations().map((a) => a.finished.catch(() => {})),
+          ),
+        );
         const [scroll, client] = await page.evaluate(() => [
           document.documentElement.scrollWidth,
           document.documentElement.clientWidth,

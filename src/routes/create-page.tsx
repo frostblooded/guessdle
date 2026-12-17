@@ -118,7 +118,7 @@ function CreateForm() {
             {KINDS.map((k) => (
               <label
                 key={k.kind}
-                className="flex cursor-pointer gap-3 rounded-xl bg-card p-3 shadow-lift has-[:checked]:ring-2 has-[:checked]:ring-primary"
+                className="flex cursor-pointer items-start gap-3 rounded-xl border-2 border-border bg-card p-3 has-[:checked]:border-primary has-[:checked]:ring-1 has-[:checked]:ring-primary"
               >
                 <input
                   type="radio"

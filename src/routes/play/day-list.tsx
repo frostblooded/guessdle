@@ -29,7 +29,7 @@ export function DayList({
   days: readonly DayItem[];
 }) {
   return (
-    <ul id="day-list" className="day-list space-y-2">
+    <ul id="day-list" className="day-list space-y-3">
       {days.map(({ day, date, status }) => (
         <li key={day}>
           <Link
